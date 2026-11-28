@@ -52,3 +52,6 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+# local submission bundle (same files live in report/)
+submission/
