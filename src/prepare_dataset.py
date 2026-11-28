@@ -555,7 +555,7 @@ def write_dataset_card(stats: dict, out_root: Path, cfg: dict) -> Path:
         "",
         "## Composition and provenance",
         "",
-        "- Compiled by: Abdul Ahad (23K-0883), Moksh Kumar (23K-0893).",
+        "- Compiled by: Abdul Ahad (23K-0883), Moksh Kumar (23K-0893), Muhammad Freed (23I-2632).",
         "- Annotation protocol: see `docs/ANNOTATION_GUIDE.md`.",
         "- Public/proxy sources are listed above; they are not Karachi footage.",
         f"- Near-duplicate frames removed: {stats.get('duplicates_removed', 0)}.",

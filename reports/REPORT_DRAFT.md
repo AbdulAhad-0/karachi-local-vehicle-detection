@@ -6,6 +6,7 @@
 |---|---|---|
 | Abdul Ahad | 23K-0883 | Group Leader |
 | Moksh Kumar | 23K-0893 | Member |
+| Muhammad Freed | 23I-2632 | Member |
 
 ---
 

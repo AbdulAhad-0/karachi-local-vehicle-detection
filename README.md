@@ -1,7 +1,7 @@
 # Karachi Local Vehicle Detection with YOLO
 
 **CS4045 Deep Learning for Perception — Fall 2026**
-Abdul Ahad (23K-0883) · Moksh Kumar (23K-0893)
+Abdul Ahad (23K-0883) · Moksh Kumar (23K-0893) · Muhammad Freed (23I-2632)
 
 Fine-tune a pretrained YOLO detector to recognise the vehicles that COCO has no class for:
 **rickshaw, bus/coach, motorcycle** — and measure the gain over the COCO baseline.
@@ -264,7 +264,7 @@ Full audit of every source searched (licences, class mapping, what was rejected 
 
 The rubric expects locally collected data. The workflow is built for it:
 
-**Film (30–45 min total, both members):**
+**Film (30–45 min total, all members):**
 - 3–5 locations: Shahrah-e-Faisal, Saddar, Gulshan, a market street, a residential road.
 - 3 times: morning rush, afternoon, evening/night.
 - Mix: footpath (eye level), from a moving car (passenger seat), stationary wide shot.
@@ -467,7 +467,7 @@ AI assistance was used **with the instructor's explicit permission** for:
 - the Gradio demo and documentation scaffolding,
 - the script that assembles the report from result files.
 
-AI did **not** annotate any image, did **not** invent any number, and did **not** write the analysis or conclusions. Every reported number is produced by the scripts in this repository from the described data. Both members can explain the dataset split, the AP computation, the baseline mapping, the class-map decisions and the error modes in the oral defence. Human-verification duties are listed in `docs/MANUAL_DOWNLOADS.md` and `docs/ANNOTATION_GUIDE.md`.
+AI did **not** annotate any image, did **not** invent any number, and did **not** write the analysis or conclusions. Every reported number is produced by the scripts in this repository from the described data. All members can explain the dataset split, the AP computation, the baseline mapping, the class-map decisions and the error modes in the oral defence. Human-verification duties are listed in `docs/MANUAL_DOWNLOADS.md` and `docs/ANNOTATION_GUIDE.md`.
 
 ---
 
@@ -477,4 +477,5 @@ AI did **not** annotate any image, did **not** invent any number, and did **not*
 |---|---|---|
 | Abdul Ahad | 23K-0883 | data pipeline, baseline, fine-tuning, metrics, demo, README |
 | Moksh Kumar | 23K-0893 | data collection, annotation QA, error analysis, report |
-| Both | — | 50% of footage and annotations, presentation, defence |
+| Muhammad Freed | 23I-2632 | data collection, annotation, demo testing, presentation |
+| All members | — | shared footage collection, annotation, presentation, defence |

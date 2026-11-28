@@ -1,6 +1,6 @@
 # Annotation Guide — Karachi Local Vehicles
 
-Two annotators must produce labels that a third person would draw the same way.
+All members must produce labels that a reviewer would draw the same way.
 This guide fixes the class boundaries, the box rules and the QA protocol.
 
 ---
@@ -68,7 +68,7 @@ When in doubt, ask the other annotator **before** drawing, and add the case to t
 ## 5. Quality control
 
 ### Double-annotation set (10%)
-- Both annotators label the same 10% of images **independently**.
+- Every annotator labels the same 10% of images **independently**.
 - Compute per-image agreement:
   - matched boxes at IoU ≥ 0.70,
   - class agreement on matched boxes.

@@ -6,7 +6,8 @@ https://github.com/AbdulAhad-0/karachi-local-vehicle-detection
 
 Group Members:
 Abdul Ahad - 23K-0883 (Group Leader)
-Moksh Kumar - 23K-0893 (Member)
+Moksh Kumar - 23K-0893 (Member)
+Muhammad Freed - 23I-2632 (Member)
 
 Repository contains: source pipeline (src/), notebooks, trained model, dataset sample,
 results, figures, report (DOCX/PDF) and proposal (DOCX/PDF).

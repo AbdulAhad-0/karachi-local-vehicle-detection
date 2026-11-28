@@ -16,6 +16,9 @@ project:
     - name: "Moksh Kumar"
       roll: "23K-0893"
       role: "Member"
+    - name: "Muhammad Freed"
+      roll: "23I-2632"
+      role: "Member"
 
 # -----------------------------------------------------------------------------
 # Canonical classes. Order defines the integer id used in every YOLO label file.

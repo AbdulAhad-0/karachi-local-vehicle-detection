@@ -30,7 +30,7 @@ Generated: 2026-11-27 19:58:09
 
 ## Composition and provenance
 
-- Compiled by: Abdul Ahad (23K-0883), Moksh Kumar (23K-0893).
+- Compiled by: Abdul Ahad (23K-0883), Moksh Kumar (23K-0893), Muhammad Freed (23I-2632).
 - Annotation protocol: see `docs/ANNOTATION_GUIDE.md`.
 - Public/proxy sources are listed above; they are not Karachi footage.
 - Near-duplicate frames removed: 1386.
