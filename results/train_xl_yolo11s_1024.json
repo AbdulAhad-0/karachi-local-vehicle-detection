@@ -1,0 +1,23 @@
+{
+  "tag": "xl_yolo11s_1024",
+  "model": "yolo11s.pt",
+  "data": "/kaggle/working/dlp_project/data/processed/combined_xl/data.yaml",
+  "epochs": 80,
+  "imgsz": 1024,
+  "batch": 4,
+  "freeze": 0,
+  "device": "0",
+  "duration_seconds": 11654.7,
+  "duration_minutes": 194.2,
+  "run_dir": "/kaggle/working/dlp_project/runs/finetune/xl_yolo11s_1024",
+  "best_weights": "/kaggle/working/dlp_project/models/xl_yolo11s_1024_best.pt",
+  "last_weights": "/kaggle/working/dlp_project/runs/finetune/xl_yolo11s_1024/weights/last.pt",
+  "final_metrics": {
+    "metrics/precision(B)": 0.8211993317205256,
+    "metrics/recall(B)": 0.6118906486464022,
+    "metrics/mAP50(B)": 0.6937336629093371,
+    "metrics/mAP50-95(B)": 0.4510842264458051
+  },
+  "finished": "2026-11-27 11:10:05",
+  "params": "yolo11s.pt"
+}

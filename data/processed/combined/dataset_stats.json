@@ -1,0 +1,126 @@
+{
+  "created": "2026-11-27 00:04:21",
+  "classes": [
+    "rickshaw",
+    "chingchi",
+    "suzuki_pickup",
+    "loader_truck",
+    "bus",
+    "motorcycle"
+  ],
+  "splits": {
+    "train": {
+      "images": 2905,
+      "boxes": 10288,
+      "empty_images": 0,
+      "boxes_per_image": 3.541,
+      "per_class": {
+        "rickshaw": 3050,
+        "chingchi": 0,
+        "suzuki_pickup": 0,
+        "loader_truck": 0,
+        "bus": 3265,
+        "motorcycle": 3973
+      },
+      "brightness_mean": 109.39
+    },
+    "val": {
+      "images": 830,
+      "boxes": 4310,
+      "empty_images": 0,
+      "boxes_per_image": 5.193,
+      "per_class": {
+        "rickshaw": 1205,
+        "chingchi": 0,
+        "suzuki_pickup": 0,
+        "loader_truck": 0,
+        "bus": 908,
+        "motorcycle": 2197
+      },
+      "brightness_mean": 100.59
+    },
+    "test": {
+      "images": 139,
+      "boxes": 659,
+      "empty_images": 0,
+      "boxes_per_image": 4.741,
+      "per_class": {
+        "rickshaw": 142,
+        "chingchi": 0,
+        "suzuki_pickup": 0,
+        "loader_truck": 0,
+        "bus": 89,
+        "motorcycle": 428
+      },
+      "brightness_mean": 97.13
+    }
+  },
+  "sources": [
+    {
+      "name": "dhakaai",
+      "images": 2488,
+      "boxes": 8739,
+      "dropped_boxes": 13715,
+      "missing_labels": 0,
+      "unreadable": 0,
+      "per_class": {
+        "bus": 3428,
+        "motorcycle": 2322,
+        "rickshaw": 2989
+      },
+      "mapping": {
+        "ambulance": null,
+        "army vehicle": null,
+        "auto rickshaw": null,
+        "bicycle": null,
+        "bus": "bus",
+        "car": null,
+        "garbagevan": null,
+        "human hauler": null,
+        "minibus": "bus",
+        "minivan": null,
+        "motorbike": "motorcycle",
+        "pickup": null,
+        "policecar": null,
+        "rickshaw": null,
+        "scooter": "motorcycle",
+        "suv": null,
+        "taxi": null,
+        "three wheelers (CNG)": "rickshaw",
+        "truck": null,
+        "van": null,
+        "wheelbarrow": null
+      }
+    },
+    {
+      "name": "idd",
+      "images": 1386,
+      "boxes": 6518,
+      "dropped_boxes": 0,
+      "missing_labels": 0,
+      "unreadable": 0,
+      "per_class": {
+        "motorcycle": 4276,
+        "rickshaw": 1408,
+        "bus": 834
+      },
+      "mapping": {
+        "traffic sign": null,
+        "motorcycle": "motorcycle",
+        "car": null,
+        "rider": null,
+        "person": null,
+        "truck": null,
+        "autorickshaw": "rickshaw",
+        "vehicle fallback": null,
+        "bus": "bus"
+      }
+    }
+  ],
+  "duplicates_removed": 0,
+  "background_capped": 0,
+  "split_policy": "grouped 70%/20%/10%, dedupe hamming<=6, seed=42, pinned test groups from data/processed/karachi-local-vehicles/split_manifest.csv",
+  "data_yaml": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\data\\processed\\combined\\data.yaml",
+  "total_images": 3874,
+  "total_boxes": 15257
+}

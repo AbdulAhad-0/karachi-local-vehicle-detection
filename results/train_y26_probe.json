@@ -1,0 +1,23 @@
+{
+  "tag": "y26_probe",
+  "model": "yolo26s.pt",
+  "data": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\data\\processed\\combined\\data.yaml",
+  "epochs": 1,
+  "imgsz": 640,
+  "batch": 4,
+  "freeze": 0,
+  "device": "0",
+  "duration_seconds": 283.0,
+  "duration_minutes": 4.7,
+  "run_dir": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\y26_probe",
+  "best_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\models\\y26_probe_best.pt",
+  "last_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\y26_probe\\weights\\last.pt",
+  "final_metrics": {
+    "metrics/precision(B)": 0.41464212953044616,
+    "metrics/recall(B)": 0.3073754169316853,
+    "metrics/mAP50(B)": 0.3133987215228918,
+    "metrics/mAP50-95(B)": 0.1844410840505751
+  },
+  "finished": "2026-11-27 00:22:41",
+  "params": "yolo26s.pt"
+}

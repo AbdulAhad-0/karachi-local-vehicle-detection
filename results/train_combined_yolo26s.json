@@ -1,0 +1,23 @@
+{
+  "tag": "combined_yolo26s",
+  "model": "yolo26s.pt",
+  "data": "/kaggle/working/dlp_project/data/processed/combined/data.yaml",
+  "epochs": 60,
+  "imgsz": 640,
+  "batch": 16,
+  "freeze": 0,
+  "device": "0",
+  "duration_seconds": 3217.5,
+  "duration_minutes": 53.6,
+  "run_dir": "/kaggle/working/dlp_project/runs/finetune/combined_yolo26s",
+  "best_weights": "/kaggle/working/dlp_project/models/combined_yolo26s_best.pt",
+  "last_weights": "/kaggle/working/dlp_project/runs/finetune/combined_yolo26s/weights/last.pt",
+  "final_metrics": {
+    "metrics/precision(B)": 0.7588441152364944,
+    "metrics/recall(B)": 0.5558505373477777,
+    "metrics/mAP50(B)": 0.6177964071972099,
+    "metrics/mAP50-95(B)": 0.381345177684338
+  },
+  "finished": "2026-11-26 21:20:12",
+  "params": "yolo26s.pt"
+}

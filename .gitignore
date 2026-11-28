@@ -1,0 +1,54 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# ---- Data (never commit raw or processed imagery) ----
+data/raw/*
+data/processed/*
+data/videos/*
+data/downloads/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/videos/.gitkeep
+!data/downloads/.gitkeep
+
+# ---- Model weights & training artefacts ----
+/*.pt
+/*.onnx
+/*.engine
+models/*.pt
+models/*.onnx
+models/*.engine
+runs/
+wandb/
+*.cache
+
+# ---- Results that embed dataset imagery ----
+reports/figures/*
+reports/galleries/*
+reports/inspection/*
+!reports/figures/.gitkeep
+!reports/galleries/.gitkeep
+
+# ---- Logs ----
+*.log
+
+# ---- Kaggle downloads ----
+kaggle_out/
+
+# ---- Secrets ----
+.env
+kaggle.json
+.roboflow/
+*.key
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

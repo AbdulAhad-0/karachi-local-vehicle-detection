@@ -1,0 +1,57 @@
+{
+  "Bus": {
+    "unique_images": 60,
+    "expected_class": "bus",
+    "found": 44,
+    "presence_rate": 0.7333333333333333,
+    "detections": {
+      "bus": 45,
+      "rickshaw": 24,
+      "motorcycle": 6
+    }
+  },
+  "Bike": {
+    "unique_images": 60,
+    "expected_class": "motorcycle",
+    "found": 41,
+    "presence_rate": 0.6833333333333333,
+    "detections": {
+      "motorcycle": 64,
+      "rickshaw": 15,
+      "bus": 1
+    }
+  },
+  "Rickshaw": {
+    "unique_images": 60,
+    "expected_class": "rickshaw",
+    "found": 37,
+    "presence_rate": 0.6166666666666667,
+    "detections": {
+      "rickshaw": 47,
+      "motorcycle": 15,
+      "bus": 17
+    }
+  },
+  "Truck": {
+    "unique_images": 60,
+    "expected_class": null,
+    "found": 0,
+    "presence_rate": 0.0,
+    "detections": {
+      "bus": 29,
+      "rickshaw": 14,
+      "motorcycle": 1
+    }
+  },
+  "Car": {
+    "unique_images": 60,
+    "expected_class": null,
+    "found": 0,
+    "presence_rate": 0.0,
+    "detections": {
+      "rickshaw": 10,
+      "motorcycle": 4,
+      "bus": 16
+    }
+  }
+}

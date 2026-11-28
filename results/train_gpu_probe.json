@@ -1,0 +1,23 @@
+{
+  "tag": "gpu_probe",
+  "model": "yolo11n.pt",
+  "data": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\data\\processed\\karachi-local-vehicles\\data.yaml",
+  "epochs": 1,
+  "imgsz": 640,
+  "batch": 8,
+  "freeze": 0,
+  "device": "0",
+  "duration_seconds": 170.9,
+  "duration_minutes": 2.8,
+  "run_dir": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\gpu_probe",
+  "best_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\models\\gpu_probe_best.pt",
+  "last_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\gpu_probe\\weights\\last.pt",
+  "final_metrics": {
+    "metrics/precision(B)": 0.39370675532272786,
+    "metrics/recall(B)": 0.23225433003210783,
+    "metrics/mAP50(B)": 0.22381092669020683,
+    "metrics/mAP50-95(B)": 0.14959569037505088
+  },
+  "finished": "2026-11-26 23:46:56",
+  "params": "yolo11n.pt"
+}

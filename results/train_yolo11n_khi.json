@@ -1,0 +1,23 @@
+{
+  "tag": "yolo11n_khi",
+  "model": "yolo11n.pt",
+  "data": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\data\\processed\\karachi-local-vehicles\\data.yaml",
+  "epochs": 10,
+  "imgsz": 320,
+  "batch": 16,
+  "freeze": 0,
+  "device": "cpu",
+  "duration_seconds": 1877.7,
+  "duration_minutes": 31.3,
+  "run_dir": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\yolo11n_khi",
+  "best_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\models\\yolo11n_khi_best.pt",
+  "last_weights": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\runs\\finetune\\yolo11n_khi\\weights\\last.pt",
+  "final_metrics": {
+    "metrics/precision(B)": 0.6525871050118844,
+    "metrics/recall(B)": 0.3193408402297291,
+    "metrics/mAP50(B)": 0.355939361258751,
+    "metrics/mAP50-95(B)": 0.23091541253290204
+  },
+  "finished": "2026-11-26 22:50:13",
+  "params": "yolo11n.pt"
+}
