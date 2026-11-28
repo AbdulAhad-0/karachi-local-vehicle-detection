@@ -4,7 +4,30 @@
 Abdul Ahad (23K-0883) · Moksh Kumar (23K-0893)
 
 Fine-tune a pretrained YOLO detector to recognise the vehicles that COCO has no class for:
-**rickshaw, chingchi, Suzuki pickup, loader truck, bus/coach, motorcycle** — and measure the gain over the COCO baseline.
+**rickshaw, bus/coach, motorcycle** — and measure the gain over the COCO baseline.
+Final result: **0.742 mAP@0.5** vs **0.259** for COCO (same pinned 139-image test split).
+
+> **Scope note.** The proposal listed six classes. `chingchi`, `suzuki_pickup` and
+> `loader_truck` had **zero** public credential-free bounding-box annotations, so the final
+> system covers the three classes with real annotated data. This is documented in
+> `docs/DATASET_SOURCES.md` and in the report's Limitations section.
+
+---
+
+## Submission deliverables
+
+| Deliverable | File |
+|---|---|
+| Final report (editable) | [`report/Karachi_Local_Vehicle_Detection_Final_Report.docx`](report/Karachi_Local_Vehicle_Detection_Final_Report.docx) |
+| Final report (PDF) | [`report/Karachi_Local_Vehicle_Detection_Final_Report.pdf`](report/Karachi_Local_Vehicle_Detection_Final_Report.pdf) |
+| Proposal (editable) | [`report/Karachi_Local_Vehicle_Detection_Proposal.docx`](report/Karachi_Local_Vehicle_Detection_Proposal.docx) |
+| Proposal (PDF) | [`report/Karachi_Local_Vehicle_Detection_Proposal.pdf`](report/Karachi_Local_Vehicle_Detection_Proposal.pdf) |
+| GitHub link (notepad) | [`GitHub_Link.txt`](GitHub_Link.txt) |
+| Trained model | [`models/xl_yolo11l_768_best.pt`](models/xl_yolo11l_768_best.pt) |
+| Dataset sample + labels | [`dataset_sample/`](dataset_sample/) |
+| Notebooks (Colab / Kaggle) | [`notebooks/`](notebooks/) |
+| Papers followed | [`docs/papers/`](docs/papers/) · [`docs/RESEARCH_PAPERS.md`](docs/RESEARCH_PAPERS.md) |
+| Demo application | [`src/app.py`](src/app.py) |
 
 ---
 

@@ -1,0 +1,12 @@
+﻿Karachi Local Vehicle Detection using YOLO
+CS4045 Deep Learning for Perception - Fall 2026
+
+GitHub Repository:
+https://github.com/AbdulAhad-0/karachi-local-vehicle-detection
+
+Group Members:
+Abdul Ahad - 23K-0883 (Group Leader)
+Moksh Kumar - 23K-0893 (Member)
+
+Repository contains: source pipeline (src/), notebooks, trained model, dataset sample,
+results, figures, report (DOCX/PDF) and proposal (DOCX/PDF).
