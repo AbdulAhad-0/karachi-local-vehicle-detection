@@ -7,12 +7,12 @@ Total talking time 8 minutes, leaving 2 minutes for the live demo and questions.
 
 ## 0:00 – 0:45 | Title
 - Project title, names, rolls.
-- One line: "COCO has no class for rickshaws, chingchis or loaders — we fix that."
+- One line: "COCO has no class for rickshaws — we fix that."
 
 ## 0:45 – 1:45 | The problem (1 slide)
 - Full-bleed photo of a Karachi road.
-- Three bullets: (1) these vehicles are unlabelled in COCO, (2) the model labels them as car/truck, (3) traffic counting fails.
-- Say the numbers: our baseline cannot output four of six classes at all.
+- Three bullets: (1) rickshaws are unlabelled in COCO, (2) the model labels them as car or bus, (3) traffic counting fails.
+- Say the numbers: the COCO baseline cannot output `rickshaw` at all.
 
 ## 1:45 – 2:45 | Data (1–2 slides)
 - Map or list of locations and times.
@@ -22,13 +22,13 @@ Total talking time 8 minutes, leaving 2 minutes for the live demo and questions.
 
 ## 2:45 – 3:30 | Annotation (1 slide)
 - Screenshot of the annotation tool.
-- The six class thumbnails with one-line definitions.
+- The three class thumbnails with one-line definitions.
 - Double-annotation agreement number (e.g. "90% class agreement on 10% overlap").
 
 ## 3:30 – 4:30 | Method (1 slide)
 - Pipeline diagram in five boxes: video → frames → annotation → fine-tune → evaluate.
 - Hyper-parameters in a small table.
-- The baseline mapping rule (bus→bus, motorcycle→motorcycle, car/truck→other).
+- The baseline mapping rule (bus→bus, motorcycle→motorcycle, other road vehicles→other).
 
 ## 4:30 – 6:15 | Results (2 slides)
 - **Slide 1:** overall table baseline vs fine-tuned with Δ and CI.
@@ -37,7 +37,7 @@ Total talking time 8 minutes, leaving 2 minutes for the live demo and questions.
 - Mention class-agnostic coverage if the baseline localised rickshaws but could not name them.
 
 ## 6:15 – 7:30 | Error analysis (1–2 slides)
-- Three images, one per failure mode: rickshaw/chingchi confusion, night, occlusion.
+- Three images, one per failure mode: crowded rickshaw scenes, night, occlusion.
 - For each: what happened, why, what would fix it.
 - One success case where COCO failed and the fine-tuned model succeeded.
 
@@ -60,7 +60,7 @@ Prepare short answers for:
 1. Why mAP@0.5 and not accuracy? (Detection has no single label; AP integrates over confidence and localisation.)
 2. Why not just use YOLO-World? (Zero-shot is a fair alternative; we discuss it as future work and use it only for pre-annotation.)
 3. How did you avoid overfitting? (Small model, augmentation, early stopping, grouped split, held-out test.)
-4. Why is chingchi hard? (Same silhouette as rickshaw, different rear body, few examples.)
+4. Why is rickshaw hard? (Small, crowded, unusual silhouette; the baseline cannot name it at all.)
 5. Is the improvement statistically real? (Paired bootstrap CI — quote it.)
 6. What would you do with 10× more data? (More night/occlusion, per-class balance, larger model, tracking.)
 

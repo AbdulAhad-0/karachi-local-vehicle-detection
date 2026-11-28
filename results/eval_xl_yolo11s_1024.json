@@ -4,9 +4,6 @@
   "n_classes": 6,
   "class_names": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle"
   ],
@@ -46,45 +43,6 @@
       "fp": 74,
       "fn": 46
     },
-    "chingchi": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "suzuki_pickup": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "loader_truck": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
     "bus": {
       "ap50": 0.732968,
       "ap75": 0.656994,
@@ -122,21 +80,6 @@
         "n_gt": 142,
         "recall": 0.676056338028169
       },
-      "chingchi": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "suzuki_pickup": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "loader_truck": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
       "bus": {
         "covered": 65,
         "n_gt": 89,
@@ -160,43 +103,10 @@
       96,
       0,
       0,
-      0,
-      0,
-      0,
       46
     ],
     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
       3,
-      0,
-      0,
-      0,
       62,
       0,
       24
@@ -204,17 +114,11 @@
     [
       0,
       0,
-      0,
-      0,
-      0,
       301,
       127
     ],
     [
       71,
-      0,
-      0,
-      0,
       38,
       265,
       0
@@ -222,9 +126,6 @@
   ],
   "confusion_labels": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle",
     "background"
@@ -288,9 +189,9 @@
   "data_yaml": "/kaggle/working/dlp_project/data/processed/combined_xl/data.yaml",
   "model_names": {
     "0": "rickshaw",
-    "1": "chingchi",
-    "2": "suzuki_pickup",
-    "3": "loader_truck",
+    "1": "reserved_1",
+    "2": "reserved_2",
+    "3": "reserved_3",
     "4": "bus",
     "5": "motorcycle"
   },
@@ -301,5 +202,11 @@
   "created": "2026-11-27 11:13:43",
   "predict_conf": 0.001,
   "tta": true,
-  "per_image_file": "/kaggle/working/dlp_project/results/eval_xl_yolo11s_1024_per_image.json"
+  "per_image_file": "/kaggle/working/dlp_project/results/eval_xl_yolo11s_1024_per_image.json",
+  "confusion_row_labels": [
+    "rickshaw",
+    "bus",
+    "motorcycle",
+    "background"
+  ]
 }

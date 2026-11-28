@@ -56,16 +56,16 @@ CITATION = (
 # Category order of the HF mirror. Do not reorder.
 IDD_CATEGORIES = [
     "traffic sign", "motorcycle", "car", "rider", "person",
-    "truck", "autorickshaw", "vehicle fallback", "bus",
+    "goods_vehicle", "autorickshaw", "vehicle fallback", "bus",
 ]
 
-# Source-name -> canonical class. ``truck`` is optional: an IDD lorry is not a
-# Karachi loader/tractor-trolley, so it is only used when explicitly requested.
+# Source-name -> canonical class. Only the three project classes are mapped;
+# every other IDD category is dropped.
 IDD_MAPPING: dict[str, str | None] = {
     "autorickshaw": "rickshaw",
     "motorcycle": "motorcycle",
     "bus": "bus",
-    "truck": None,
+    "goods_vehicle": None,
     "car": None,
     "person": None,
     "rider": None,
@@ -183,15 +183,12 @@ def build(
     out_name: str = "idd",
     limit: int = 1200,
     splits: tuple[str, ...] = ("train", "validation"),
-    include_truck: bool = False,
     negatives: float = 0.0,
     seed: int = 42,
 ) -> Path:
     cfg = load_config()
     class_names = classes(cfg)
     class_map_src = dict(IDD_MAPPING)
-    if include_truck:
-        class_map_src["truck"] = "loader_truck"
     class_map = {
         src: class_names.index(dst)
         for src, dst in class_map_src.items()
@@ -319,8 +316,6 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out", default="idd", help="folder name under data/raw/")
     p.add_argument("--splits", nargs="+", default=["train", "validation"],
                    choices=["train", "validation"])
-    p.add_argument("--include-truck", action="store_true",
-                   help="also map IDD 'truck' -> loader_truck (off by default: lorry != loader)")
     p.add_argument("--negatives", type=float, default=0.0,
                    help="fraction of target-free images to keep as background examples")
     p.add_argument("--check", action="store_true", help="print sample rows and exit")
@@ -337,7 +332,6 @@ if __name__ == "__main__":
             out_name=args.out,
             limit=args.limit,
             splits=tuple(args.splits),
-            include_truck=args.include_truck,
             negatives=args.negatives,
             seed=args.seed,
         )

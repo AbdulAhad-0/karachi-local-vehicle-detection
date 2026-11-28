@@ -4,9 +4,6 @@
   "n_classes": 6,
   "class_names": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle"
   ],
@@ -46,45 +43,6 @@
       "fp": 0,
       "fn": 142
     },
-    "chingchi": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "suzuki_pickup": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "loader_truck": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
     "bus": {
       "ap50": 0.379075,
       "ap75": 0.290645,
@@ -122,21 +80,6 @@
         "n_gt": 142,
         "recall": 0.323943661971831
       },
-      "chingchi": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "suzuki_pickup": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "loader_truck": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
       "bus": {
         "covered": 37,
         "n_gt": 89,
@@ -158,9 +101,6 @@
   "confusion_matrix": [
     [
       0,
-      0,
-      0,
-      0,
       5,
       0,
       41,
@@ -168,48 +108,12 @@
     ],
     [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
       29,
       0,
       8,
       52
     ],
     [
-      0,
-      0,
-      0,
       0,
       0,
       95,
@@ -221,27 +125,11 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      15,
-      27,
-      276,
       0
     ]
   ],
   "confusion_labels": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle",
     "other_vehicle",
@@ -312,7 +200,7 @@
     "4": "airplane",
     "5": "bus",
     "6": "train",
-    "7": "truck",
+    "7": "reserved_7",
     "8": "boat",
     "9": "traffic light",
     "10": "fire hydrant",
@@ -393,7 +281,6 @@
     "other:car": 5594,
     "mapped:motorcycle": 1762,
     "dropped:backpack": 265,
-    "other:truck": 1312,
     "dropped:handbag": 346,
     "other:train": 151,
     "dropped:potted plant": 454,
@@ -457,5 +344,11 @@
   ],
   "created": "2026-11-26 22:18:31",
   "predict_conf": 0.001,
-  "per_image_file": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\results\\eval_baseline_per_image.json"
+  "per_image_file": "C:\\Users\\Precision 5530\\OneDrive\\Desktop\\dlp_project\\results\\eval_baseline_per_image.json",
+  "confusion_row_labels": [
+    "rickshaw",
+    "bus",
+    "motorcycle",
+    "background"
+  ]
 }

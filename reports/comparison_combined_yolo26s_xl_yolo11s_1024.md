@@ -17,9 +17,6 @@ Test images compared: **139**
 | Class | GT boxes | Baseline | Fine-tuned | Delta |
 |---|---:|---:|---:|---:|
 | rickshaw | 142 | 0.5920 | 0.7106 | +0.1185 |
-| chingchi | 0 | n/a | n/a | n/a |
-| suzuki_pickup | 0 | n/a | n/a | n/a |
-| loader_truck | 0 | n/a | n/a | n/a |
 | bus | 89 | 0.6594 | 0.7330 | +0.0736 |
 | motorcycle | 428 | 0.6063 | 0.6840 | +0.0777 |
 

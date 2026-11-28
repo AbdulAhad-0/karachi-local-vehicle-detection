@@ -24,35 +24,29 @@ street scenes, so it will **not** be used for training. Evidence:
 
 `awsaf49/dhakaai-3-fold-cv-yolo-dataset` (1.5 GB) is downloaded, inspected and
 imported: **2,488 images** with mapped classes. Visual decisions are in
-`docs/DATASET_SOURCES.md` section 3.2. Cycle rickshaws, lorry pickups and lorry
-trucks were **dropped** after looking at the contact sheets.
+`docs/DATASET_SOURCES.md` section 3.2. Cycle rickshaws and the heavy-goods
+categories were **dropped** after looking at the contact sheets.
 
-**Nothing for you to do here.** Move to Step 3 (the three missing classes).
+**Nothing for you to do here.**
 
 ---
 
-## Step 3 — The three missing classes (Roboflow, free account)
+## Step 3 — Optional extra Karachi data (Roboflow, free account)
 
-Only these searches can realistically fill `chingchi`, `suzuki_pickup`,
-`loader_truck`. Sign in to Roboflow (free), search, and **export as
-YOLOv8/YOLO11**:
+Roboflow is only needed if you want *more* Karachi-domain images for the
+existing classes. Sign in (free), search, and **export as YOLOv8/YOLO11**:
 
-| Class | Search URL | What to check before export |
-|---|---|---|
-| `chingchi` | <https://universe.roboflow.com/search?q=chingchi> | 3-wheeler with an **open cargo bed**, not a passenger rickshaw |
-| `suzuki_pickup` | <https://universe.roboflow.com/search?q=suzuki%20pickup> | small flatbed (Ravi/Bolan), not a full-size truck |
-| `loader_truck` | <https://universe.roboflow.com/search?q=loader%20truck%20pakistan> | tractor-trolley / dumper, not a lorry |
-| fallback | <https://universe.roboflow.com/search?q=auto%20rickshaw%20pakistan> | Pakistani auto-rickshaw scenes |
+| Search URL | What to check before export |
+|---|---|
+| <https://universe.roboflow.com/search?q=auto%20rickshaw%20pakistan> | motorised passenger rickshaws |
+| <https://universe.roboflow.com/search?q=bus%20pakistan> | buses and minibuses |
+| <https://universe.roboflow.com/search?q=motorcycle%20pakistan> | motorcycles and scooters |
 
 Export format: **YOLOv8** (not COCO, not VOC). Save each export to
-`data/downloads/roboflow_<class>/`.
+`data/downloads/roboflow_<name>/` and import with `src.import_yolo`.
 
-- [ ] chingchi export
-- [ ] suzuki pickup export
-- [ ] loader truck export
-
-If you cannot find at least ~100 instances for a class, say so — we will mark it
-**INSUFFICIENT** rather than train a class on 3 boxes.
+The three project classes already have enough public annotations, so this step
+is optional and only improves domain similarity.
 
 ---
 

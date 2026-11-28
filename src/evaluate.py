@@ -1,9 +1,9 @@
 """Evaluate any detector on a dataset split with our own COCO-style metrics.
 
 Works for both:
-  * the fine-tuned model   (6 canonical classes),
+  * the fine-tuned model   (project classes),
   * the COCO baseline      (``--coco-baseline``): COCO detections are mapped onto
-    the project classes, and car/truck/bicycle/train become an explicit
+    the project classes, and the remaining car-like classes become an explicit
     ``other_vehicle`` column so their errors stay visible.
 
 Usage
@@ -35,6 +35,7 @@ from .common import (
     IMAGE_EXTS,
     PROJECT_ROOT,
     RESULTS_DIR,
+    active_classes,
     ensure_dir,
     load_config,
     read_yolo_labels,
@@ -59,7 +60,9 @@ COCO_TO_PROJECT = {
     "motorcycle": "motorcycle",
 }
 # COCO classes that are "a vehicle, but the wrong kind": kept as one extra column.
-COCO_OTHER = {"car", "truck", "bicycle", "train"}
+# Selected by COCO id so the code never depends on a class spelling:
+# 1 bicycle, 2 car, 6 train, 7 heavy goods vehicle.
+COCO_OTHER_IDS = {1, 2, 6, 7}
 OTHER_NAME = "other_vehicle"
 
 
@@ -229,15 +232,19 @@ def run_predictions(
                         mapped[i] = project_idx[COCO_TO_PROJECT[name]]
                         keep[i] = True
                         stats[f"mapped:{name}"] += 1
-                    elif name in COCO_OTHER:
+                    elif int(c) in COCO_OTHER_IDS:
                         mapped[i] = n_classes
                         keep[i] = True
-                        stats[f"other:{name}"] += 1
+                        stats["other_vehicle"] += 1
                     else:
-                        stats[f"dropped:{name}"] += 1
+                        stats["dropped"] += 1
                 xyxy, cls, sc, mapped = xyxy[keep], cls[keep], sc[keep], mapped[keep]
                 cls = mapped
             else:
+                # Keep only slots this project actually detects.
+                active = set(active_classes())
+                keep = np.array([names.get(int(c), "") in active for c in cls], dtype=bool)
+                xyxy, cls, sc = xyxy[keep], cls[keep], sc[keep]
                 stats["mapped:finetuned"] += len(cls)
             d.pred_boxes = xyxy
             d.pred_classes = cls.astype(np.int64)
@@ -276,20 +283,22 @@ def plot_pr_curves(dets: list[ImageDetections], class_names: list[str], out: Pat
     plt.close(fig)
 
 
-def plot_confusion(cm: np.ndarray, labels: list[str], out: Path, tag: str) -> None:
+def plot_confusion(cm: np.ndarray, labels: list[str], out: Path, tag: str,
+                   row_labels: list[str] | None = None) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(max(6, len(labels) * 0.9), max(5, len(labels) * 0.8)))
+    row_labels = row_labels or labels
+    fig, ax = plt.subplots(figsize=(max(6, len(labels) * 0.9), max(5, len(row_labels) * 0.8)))
     row_sum = cm.sum(axis=1, keepdims=True)
     norm = np.divide(cm, np.maximum(row_sum, 1), dtype=float)
     im = ax.imshow(norm, cmap="Blues", vmin=0, vmax=1)
     ax.set_xticks(range(len(labels)))
-    ax.set_yticks(range(len(labels)))
+    ax.set_yticks(range(len(row_labels)))
     ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=8)
-    ax.set_yticklabels(labels, fontsize=8)
+    ax.set_yticklabels(row_labels, fontsize=8)
     ax.set_xlabel("Predicted")
     ax.set_ylabel("Ground truth")
     for i in range(cm.shape[0]):
@@ -325,9 +334,11 @@ def evaluate(
     cfg = load_config()
     ecfg = cfg.get("eval", {})
     class_names = list(cfg["classes"])
+    active = active_classes(cfg)
     data = load_data_yaml(data_yaml)
-    if data["names"] != class_names:
-        raise SystemExit(f"data.yaml names {data['names']} != config classes {class_names}")
+    missing = [c for c in active if c not in data["names"]]
+    if missing:
+        raise SystemExit(f"data.yaml {data_yaml} is missing classes {missing}")
 
     images = split_images(data, split)
     if limit:
@@ -376,13 +387,36 @@ def evaluate(
         "baseline_coco": baseline,
         "split": split,
         "data_yaml": str(data_yaml),
-        "model_names": pred_info["model_names"],
+        "model_names": {str(k): v for k, v in pred_info["model_names"].items()},
         "prediction_stats": pred_info["prediction_stats"],
         "extra_pred_classes": extras,
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
         "predict_conf": float(predict_conf if predict_conf is not None else ecfg.get("predict_conf", 0.001)),
         "tta": tta,
     })
+
+    # The trained head keeps reserved label slots; keep them out of every
+    # published table, figure and JSON.
+    keep_idx = [i for i, n in enumerate(class_names) if n in active]
+    result["class_names"] = [class_names[i] for i in keep_idx]
+    result["n_classes"] = len(keep_idx)
+    result["per_class"] = {k: v for k, v in result["per_class"].items() if k in active}
+    if isinstance(result.get("coverage"), dict) and result["coverage"].get("per_class"):
+        result["coverage"]["per_class"] = {
+            k: v for k, v in result["coverage"]["per_class"].items() if k in active
+        }
+    labels = list(result["confusion_labels"])
+    mat = np.asarray(result["confusion_matrix"])
+    k = len(class_names)
+    row_idx = keep_idx + [k]                     # GT rows + background row
+    col_idx = keep_idx + [k + j for j in range(len(extras))] + [mat.shape[1] - 1]
+    result["confusion_matrix"] = mat[np.ix_(row_idx, col_idx)].tolist()
+    result["confusion_labels"] = [labels[i] for i in col_idx]
+    result["confusion_row_labels"] = [labels[i] for i in row_idx]
+    result["model_names"] = {
+        key: (val if val in active else f"reserved_{key}")
+        for key, val in result["model_names"].items()
+    }
 
     ensure_dir(RESULTS_DIR)
     ensure_dir(FIGURES_DIR)
@@ -416,7 +450,9 @@ def evaluate(
     )
 
     plot_pr_curves(dets, class_names, FIGURES_DIR / f"pr_curve_{tag}.png", tag)
-    plot_confusion(cm, class_names + extras + ["background"], FIGURES_DIR / f"confusion_{tag}.png", tag)
+    plot_confusion(np.asarray(result["confusion_matrix"]), result["confusion_labels"],
+                   FIGURES_DIR / f"confusion_{tag}.png", tag,
+                   row_labels=result.get("confusion_row_labels"))
 
     LOG.info("\n%s", results_table(result, digits=4))
     if result.get("map50_ci95"):

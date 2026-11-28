@@ -20,5 +20,5 @@ python -m src.import_yolo --src <dhakaai> --out dhakaai --mapping configs/mappin
 python -m src.prepare_dataset --name combined_xl --test-groups-from <idd_manifest> --guard-test-leakage
 ```
 
-Labels are YOLO format. Only ids 0 (rickshaw), 4 (bus) and 5 (motorcycle)
-have instances; the other three ids are unused in the final 3-class system.
+Labels are YOLO format. The class ids used here are 0 = rickshaw, 4 = bus and
+5 = motorcycle (YOLO keeps the dataset's original index order).

@@ -16,9 +16,6 @@ Generated: 2026-11-27 19:58:09
 | Class | train | val | test | total |
 |---|---:|---:|---:|---:|
 | rickshaw | 5147 | 1506 | 142 | 6795 |
-| chingchi | 0 | 0 | 0 | 0 |
-| suzuki_pickup | 0 | 0 | 0 | 0 |
-| loader_truck | 0 | 0 | 0 | 0 |
 | bus | 4596 | 1124 | 89 | 5809 |
 | motorcycle | 9901 | 4230 | 428 | 14559 |
 

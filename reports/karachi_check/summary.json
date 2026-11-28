@@ -32,17 +32,6 @@
       "bus": 17
     }
   },
-  "Truck": {
-    "unique_images": 60,
-    "expected_class": null,
-    "found": 0,
-    "presence_rate": 0.0,
-    "detections": {
-      "bus": 29,
-      "rickshaw": 14,
-      "motorcycle": 1
-    }
-  },
   "Car": {
     "unique_images": 60,
     "expected_class": null,

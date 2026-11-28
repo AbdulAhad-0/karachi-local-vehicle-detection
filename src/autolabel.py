@@ -3,7 +3,7 @@
 Why this exists
 ---------------
 You have clips but no boxes yet. YOLO-World (zero-shot) proposes boxes for
-"auto rickshaw", "cargo three wheeler", "Suzuki pickup", ... You then correct
+"auto rickshaw", "three wheeler", "bus", "motorcycle". You then correct
 them in Roboflow/CVAT. This cuts annotation time a lot, and every box is still
 human-verified.
 
@@ -36,9 +36,6 @@ LOG = setup_logger("autolabel")
 # One or more English prompts per canonical class. First prompt is the primary.
 PROMPTS: dict[str, list[str]] = {
     "rickshaw": ["auto rickshaw", "tuk tuk"],
-    "chingchi": ["cargo three wheeler", "loader rickshaw"],
-    "suzuki_pickup": ["small pickup truck", "flatbed pickup truck"],
-    "loader_truck": ["tractor trolley", "dump truck"],
     "bus": ["bus"],
     "motorcycle": ["motorcycle"],
 }

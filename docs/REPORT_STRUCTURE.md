@@ -16,7 +16,7 @@ This file tells you what to write in each section and roughly how long it should
 | 3. Dataset | 1.5 | collection protocol, annotation, class definitions, statistics, split policy |
 | 4. Methodology | 1.5 | baseline mapping, fine-tuning setup, metrics, significance test |
 | 5. Results | 2.0 | overall table, per-class table, PR curves, confusion matrix, CI |
-| 6. Error analysis | 1.5 | galleries, night/crowd/occlusion, rickshaw vs chingchi |
+| 6. Error analysis | 1.5 | galleries, night/crowd/occlusion, per-class AP |
 | 7. Limitations & ethics | 0.5 | what the system cannot do, privacy, misuse |
 | 8. Conclusion & future work | 0.5 | one paragraph + 3 concrete next steps |
 | References, appendix | 0.5 | reproducibility commands, AI-use disclosure |
@@ -29,7 +29,7 @@ This file tells you what to write in each section and roughly how long it should
 State: dataset size, classes, baseline mAP@0.5, fine-tuned mAP@0.5, the CI of the gain, and one sentence on the dominant failure mode. No citations, no vague claims.
 
 ### 1. Introduction
-- Open with a concrete Karachi scene: a road where rickshaws, chingchis and loaders outnumber cars.
+- Open with a concrete Karachi scene: a road where rickshaws and motorcycles outnumber cars.
 - The gap: COCO's 80 classes contain none of them.
 - The claim you test: fine-tuning a small YOLO on a small local dataset closes most of that gap.
 - Contributions: (1) a labelled Karachi dataset, (2) a measured baseline-vs-finetuned comparison with CIs, (3) an error taxonomy, (4) a working demo.
@@ -62,7 +62,7 @@ Cover: YOLO family (v5→v11), anchor-free heads, Ultralytics tooling; open-voca
 
 ### 6. Error analysis
 Pick **three** failure modes and show one figure each:
-1. **Rickshaw vs chingchi** — same silhouette, different rear body. Show a confusion example.
+1. **Crowded rickshaw scenes** — overlapping silhouettes; show a confusion example.
 2. **Night / low light** — recall drop; motion blur; headlight glare.
 3. **Occlusion / crowding** — boxes merging, missed vehicles behind others.
 Add: small distant vehicles, label errors you found, and one success case that shows the model working where COCO failed.
@@ -72,7 +72,7 @@ Be specific: dataset size, geography, class imbalance, single baseline, no track
 
 ### 8. Conclusion and future work
 Three concrete next steps, e.g.:
-- 3–5× more Karachi images, especially night and chingchi;
+- 3–5× more Karachi images, especially night and crowded scenes;
 - a stronger baseline (YOLO-World / Grounding DINO zero-shot) to make the comparison fair;
 - tracking + counting for the traffic-monitoring use case.
 

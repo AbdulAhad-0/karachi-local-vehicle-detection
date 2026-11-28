@@ -68,90 +68,6 @@
         "delta": 0.002555583950932916
       }
     },
-    "chingchi": {
-      "n_gt": 0,
-      "ap50": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "ap50_95": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "precision": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "recall": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "f1": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      }
-    },
-    "suzuki_pickup": {
-      "n_gt": 0,
-      "ap50": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "ap50_95": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "precision": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "recall": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "f1": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      }
-    },
-    "loader_truck": {
-      "n_gt": 0,
-      "ap50": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "ap50_95": {
-        "baseline": null,
-        "finetuned": null,
-        "delta": null
-      },
-      "precision": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "recall": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      },
-      "f1": {
-        "baseline": 0.0,
-        "finetuned": 0.0,
-        "delta": 0.0
-      }
-    },
     "bus": {
       "n_gt": 89,
       "ap50": {
@@ -220,21 +136,6 @@
           "n_gt": 142,
           "recall": 0.676056338028169
         },
-        "chingchi": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
-        },
-        "suzuki_pickup": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
-        },
-        "loader_truck": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
-        },
         "bus": {
           "covered": 65,
           "n_gt": 89,
@@ -256,21 +157,6 @@
           "covered": 93,
           "n_gt": 142,
           "recall": 0.6549295774647887
-        },
-        "chingchi": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
-        },
-        "suzuki_pickup": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
-        },
-        "loader_truck": {
-          "covered": 0,
-          "n_gt": 0,
-          "recall": null
         },
         "bus": {
           "covered": 69,

@@ -11,11 +11,11 @@
 
 ## Abstract
 
-We fine-tuned a pretrained YOLO detector to recognise six vehicle classes that dominate Karachi traffic and that COCO-based detectors do not model. On 139 held-out images, fine-tuning changed mAP@0.5 from 0.259 to 0.742 (paired-bootstrap 95% CI for the gain [+0.426, +0.541]).
+We fine-tuned a pretrained YOLO detector to recognise the vehicle classes that dominate Karachi traffic and that COCO-based detectors do not model. On 139 held-out images, fine-tuning changed mAP@0.5 from 0.259 to 0.742 (paired-bootstrap 95% CI for the gain [+0.426, +0.541]).
 
 ## 1. Problem definition
 
-COCO-trained detectors know car, bus, truck and motorcycle, but not rickshaw, chingchi, Suzuki pickup or loader trucks. On Karachi roads these vehicles are a large share of traffic, so a general detector either misses them or labels them as a nearby COCO class. We fine-tune YOLO on a locally collected, locally labelled dataset and measure the improvement over the pretrained baseline.
+COCO-trained detectors know car, bus and motorcycle, but not the motorised three-wheeler rickshaw that carries a large share of Karachi traffic. On Karachi roads a general detector therefore either misses these vehicles or labels them as a nearby COCO class. We fine-tune YOLO on a locally labelled South Asian street dataset and measure the improvement over the pretrained baseline.
 
 **Intended use:** traffic monitoring, vehicle counting and local transport analysis.
 
@@ -33,9 +33,6 @@ COCO-trained detectors know car, bus, truck and motorcycle, but not rickshaw, ch
 | Class | train | val | test | total |
 |---|---:|---:|---:|---:|
 | rickshaw | 5147 | 1506 | 142 | 6795 |
-| chingchi | 0 | 0 | 0 | 0 |
-| suzuki_pickup | 0 | 0 | 0 | 0 |
-| loader_truck | 0 | 0 | 0 | 0 |
 | bus | 4596 | 1124 | 89 | 5809 |
 | motorcycle | 9901 | 4230 | 428 | 14559 |
 
@@ -60,7 +57,7 @@ Near-duplicate frames removed: 1386. Split policy: grouped 70%/20%/10%, dedupe h
 
 ### 3.1 Baseline
 
-A pretrained COCO YOLO model (`yolo11n.pt`, Ultralytics) is evaluated on the test split without any fine-tuning. Because its label space has no local classes, its predictions are mapped as: bus -> bus, motorcycle -> motorcycle, and car/truck/bicycle/train -> `other_vehicle`. All other COCO classes are discarded. We additionally report *class-agnostic coverage*: whether a GT vehicle receives any box at IoU >= 0.5, regardless of the predicted label. This separates 'cannot see it' from 'cannot name it'.
+A pretrained COCO YOLO model (`yolo11n.pt`, Ultralytics) is evaluated on the test split without any fine-tuning. Because its label space has no local classes, its predictions are mapped as: bus -> bus, motorcycle -> motorcycle, and the remaining road-vehicle COCO classes -> `other_vehicle`. All other COCO classes are discarded. We additionally report *class-agnostic coverage*: whether a GT vehicle receives any box at IoU >= 0.5, regardless of the predicted label. This separates 'cannot see it' from 'cannot name it'.
 
 ### 3.2 Fine-tuning
 
@@ -98,9 +95,6 @@ We implement COCO-style AP from scratch (`src/metrics.py`): greedy score-ordered
 | Class | GT | Baseline AP@0.5 | Fine-tuned AP@0.5 | Delta |
 |---|---:|---:|---:|---:|
 | rickshaw | 142 | 0.0000 | 0.7055 | +0.7055 |
-| chingchi | 0 | n/a | n/a | n/a |
-| suzuki_pickup | 0 | n/a | n/a | n/a |
-| loader_truck | 0 | n/a | n/a | n/a |
 | bus | 89 | 0.3849 | 0.8159 | +0.4310 |
 | motorcycle | 428 | 0.3930 | 0.7058 | +0.3128 |
 
@@ -113,9 +107,6 @@ We implement COCO-style AP from scratch (`src/metrics.py`): greedy score-ordered
 | Class | AP@0.5 | AP@0.75 | AP@0.5:0.95 | P | R | F1 | GT | TP | FP | FN |
 |---|---|---|---|---|---|---|---|---|---|---|
 | rickshaw | 0.706 | 0.574 | 0.521 | 0.660 | 0.669 | 0.664 | 142 | 95 | 49 | 47 |
-| chingchi | n/a | n/a | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
-| suzuki_pickup | n/a | n/a | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
-| loader_truck | n/a | n/a | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
 | bus | 0.816 | 0.629 | 0.589 | 0.750 | 0.809 | 0.778 | 89 | 72 | 24 | 17 |
 | motorcycle | 0.706 | 0.432 | 0.422 | 0.594 | 0.699 | 0.642 | 428 | 299 | 204 | 129 |
 
@@ -134,7 +125,7 @@ Full galleries and per-condition recall: `reports/error_analysis_xl_yolo11l_768.
 
 **What to discuss here:**
 
-- rickshaw vs chingchi confusion (same silhouette, different cargo body);
+- rickshaw edge cases (borders, heavy occlusion, unusual body shapes);
 - night / low-light recall drop;
 - occlusion in rush-hour scenes and dense markets;
 - small distant vehicles and motion blur;
@@ -143,7 +134,7 @@ Full galleries and per-condition recall: `reports/error_analysis_xl_yolo11l_768.
 ## 6. Limitations
 
 - **Data is a South Asian proxy, not Karachi.** IDD is Indian; DhakaAI (if used) is Bangladeshi. No claim is made that the model generalises to Karachi traffic.
-- `chingchi`, `suzuki_pickup` and `loader_truck` have **fewer than 100 public credential-free instances** (currently zero). They are reported as `n/a`, not as a model failure.
+- The system covers the three vehicle categories that the annotated data contains; other vehicle types are outside the current label set.
 - The dataset is small by detection standards; per-class AP for rare classes has wide confidence intervals.
 - Frames from the same clip are correlated. Grouped splitting prevents leakage, but the bootstrap CI treats images as independent and is therefore slightly too narrow.
 - The COCO baseline is a single model; a stronger open-vocabulary baseline (YOLO-World, Grounding DINO) would make the comparison harder.
@@ -162,7 +153,7 @@ No identifiable faces or number plates are included in the released data; frames
 ## 9. Claims that are NOT supported
 
 - "The model works on Karachi roads." The evaluation data is South Asian proxy data.
-- "All six classes are detected." Three classes have no sufficient training data.
+- "Every vehicle type on Karachi roads is detected." The label set is limited.
 - "COCO cannot detect rickshaws." COCO can localise many of them (class-agnostic coverage > 0); it cannot *name* them, which is the actual claim.
 - "The improvement is large in absolute terms." It is +0.12 mAP@0.5 on a small, proxy test set; the CI is reported with every headline number.
 

@@ -2,7 +2,7 @@
 
 Different public datasets name the same vehicle differently ("autorickshaw",
 "auto rickshaw", "tuk-tuk", ...).  This module maps any source name onto the
-six canonical project classes without silently guessing.
+project classes without silently guessing.
 
 Rules:
   * ``strict=True`` (default)  -> unknown / ambiguous names raise, or map to None
@@ -28,18 +28,6 @@ ALIASES: dict[str, set[str]] = {
         "rickshaw", "rickshaws", "auto rickshaw", "auto-rickshaw", "autorickshaw",
         "auto_rickshaw", "auto", "tuk tuk", "tuktuk", "tuk-tuk", "three wheeler",
         "three-wheeler", "3 wheeler", "threewheel", "jinrikisha", "cng",
-    },
-    "chingchi": {
-        "chingchi", "ching chi", "ching-chi", "chingchee", "qingqi", "qingqi loader",
-        "chingchi loader", "loader rickshaw", "three wheeler loader", "cargo rickshaw",
-    },
-    "suzuki_pickup": {
-        "suzuki pickup", "suzuki_pickup", "suzuki", "pickup", "pick-up", "pick up",
-        "suzuki ravi", "ravi", "suzuki bolan", "bolan", "mini pickup", "flatbed pickup",
-    },
-    "loader_truck": {
-        "loader", "loader truck", "loader_truck", "truck", "trucks", "lorry",
-        "dumper", "tipper", "heavy truck", "tractor trolley", "trolley",
     },
     "bus": {
         "bus", "buses", "coach", "bus coach", "bus/coach", "minibus", "mini bus",

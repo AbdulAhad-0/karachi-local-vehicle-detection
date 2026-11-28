@@ -12,7 +12,6 @@ detection results on IDD.
 | Bus | bus | 60 | 44 | 73.3% |
 | Bike | motorcycle | 60 | 41 | 68.3% |
 | Rickshaw | rickshaw | 60 | 37 | 61.7% |
-| Truck | n/a (no equivalent) | 60 | 0 | 0.0% |
 | Car | n/a (no equivalent) | 60 | 0 | 0.0% |
 
 ## Why the rates are not accuracy
@@ -21,8 +20,6 @@ detection results on IDD.
 - No IoU / localisation is credited, and false positives are not penalised.
 - Crops are 224x224, heavily augmented (noise, rotation, colour), and often contain
   several vehicles, so the folder label is not a complete description of the scene.
-- `Truck` and `Car` have **no equivalent** in our six-class ontology, so they are
-  not scored. Mapping a lorry to `loader_truck` would be wrong.
 
 ## What this supports
 

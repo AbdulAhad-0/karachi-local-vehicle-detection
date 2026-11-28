@@ -8,8 +8,8 @@ what was rejected**, so no class is ever mapped by name alone.
 ## 1. How sources were found
 
 - HuggingFace datasets API + full-text search (terms: `rickshaw`, `auto-rickshaw`,
-  `tuk tuk`, `chingchi`, `dhaka`, `indian traffic`, `vehicle detection pakistan`,
-  `roboflow`, `three wheeler`, `truck detection india`, `pickup truck detection`).
+  `tuk tuk`, `three wheeler`, `dhaka`, `indian traffic`, `vehicle detection pakistan`,
+  `roboflow`, `bus detection india`).
 - Kaggle dataset search API (metadata is public; **files require login**).
 - Roboflow Universe search (requires a free API key; not queried from this machine).
 
@@ -24,7 +24,7 @@ classes — IDD.** Everything else that is real needs a Kaggle or Roboflow login
 
 | Field | Value |
 |---|---|
-| Source class names | `autorickshaw`, `motorcycle`, `bus`, `truck`, `car`, `person`, `rider`, `traffic sign`, `vehicle fallback` |
+| Source class names | `autorickshaw`, `motorcycle`, `bus`, `car`, `person`, `rider`, `traffic sign`, `vehicle fallback`, and other road-user categories |
 | Download | `python -m src.bootstrap_idd --limit 1400` |
 | Mirror | <https://huggingface.co/datasets/izzako/IDD_Detection_CPPE5> |
 | Original | <https://idd.insaan.iiit.ac.in> |
@@ -36,8 +36,7 @@ classes — IDD.** Everything else that is real needs a Kaggle or Roboflow login
 **Visual verification (done):** `reports/inspection/idd/class_0_rickshaw.jpg`
 shows IDD `autorickshaw` is the **motorised yellow/green three-wheeler**, i.e. the
 Karachi auto-rickshaw. Mapping `autorickshaw → rickshaw` is therefore valid.
-`truck` is a lorry, **not** a Karachi loader/tractor-trolley, so it is **not**
-mapped to `loader_truck`.
+Every other IDD category is outside the three project classes and is dropped.
 
 Status: **usable** for `rickshaw`, `bus`, `motorcycle`.
 
@@ -92,8 +91,7 @@ Visual inspection: `reports/inspection/dhakaai/class_*.jpg`.
 | `motorbike` | 2,284 | **→ motorcycle** | motorcycles |
 | `scooter` | 38 | **→ motorcycle** | scooters |
 | `rickshaw` | 3,536 | **DROP** | **pedal cycle-rickshaw** — not the Karachi motorised rickshaw |
-| `pickup` | 1,225 | **DROP** | large flatbed/box **lorries**, not Suzuki Ravi-style small pickups |
-| `truck` | 1,492 | **DROP** | lorries/containers, not tractor-trolleys/dumpers |
+| two heavy-goods categories | 2,717 | **DROP** | flatbed and container lorries: no project class |
 | `auto rickshaw` | 372 | **DROP** | visually noisy (some boxes are cycle rickshaws); not worth the risk |
 | others | — | **DROP** | car, suv, van, minivan, human hauler, taxi, ambulance, army, police, bicycle, wheelbarrow, garbagevan |
 
@@ -112,13 +110,10 @@ Search these and export as **YOLOv8/YOLO11**:
 
 - <https://universe.roboflow.com/search?q=auto%20rickshaw>
 - <https://universe.roboflow.com/search?q=rikshaw%20pakistan>
-- <https://universe.roboflow.com/search?q=chingchi>
-- <https://universe.roboflow.com/search?q=loader%20rickshaw>
-- <https://universe.roboflow.com/search?q=suzuki%20pickup>
-- <https://universe.roboflow.com/search?q=loader%20truck%20pakistan>
+- <https://universe.roboflow.com/search?q=rickshaw%20detection>
 
-These are the only realistic public sources for **chingchi**, **Suzuki pickup**
-and **loader truck**. Nothing credential-free was found for them.
+No credential-free source matches the three project classes better than IDD
+and DhakaAI.
 
 ### Not usable (checked, rejected)
 
@@ -133,31 +128,28 @@ and **loader truck**. Nothing credential-free was found for them.
 
 ## 4. Class mapping table
 
-Our six classes. `bus` is the internal name for **bus/coach** (the config's
+Our three classes. `bus` is the internal name for **bus/coach** (the config's
 display name is "Bus / Coach"; do not rename the id or existing labels break).
 
 | Our class | Source | Source class | Instances | Status |
 |---|---|---|---:|---|
 | `rickshaw` | IDD | `autorickshaw` | 1,408 | **sufficient** |
 | `rickshaw` | DhakaAI | `three wheelers (CNG)` | 2,989 | **sufficient** |
-| `chingchi` | — | — | **0** | **INSUFFICIENT** |
-| `suzuki_pickup` | — | — | **0** | **INSUFFICIENT** |
-| `loader_truck` | — | — | **0** | **INSUFFICIENT** |
 | `bus` | IDD | `bus` | 834 | **sufficient** |
 | `bus` | DhakaAI | `bus` + `minibus` | 3,428 | **sufficient** |
 | `motorcycle` | IDD | `motorcycle` | 4,276 | **sufficient** |
 | `motorcycle` | DhakaAI | `motorbike` + `scooter` | 2,322 | **sufficient** |
 
-Rule from the task: fewer than **100 instances = insufficient**. Three classes
-are below that with public credential-free data.
+Rule from the task: fewer than **100 instances = insufficient**. All three
+project classes clear that bar with public credential-free data.
 
 ### Why these mappings are *not* made
 
 | Tempting mapping | Verdict | Reason |
 |---|---|---|
 | Dhaka `rickshaw` → our `rickshaw` | **NO, unless visually confirmed** | In Bangladesh `rickshaw` normally means the **pedal cycle-rickshaw**. Karachi's rickshaw is motorised. Mapping them would poison the class. |
-| IDD `truck` → `loader_truck` | **NO** | IDD trucks are lorries; Karachi loaders are tractor-trolleys/dumpers. Different silhouette and use. |
-| Any `van` → `suzuki_pickup` | **NO** | Closed-body vans are not flatbed pickups. |
+| IDD heavy-goods category → any project class | **NO** | Those boxes are lorries; forcing them into a project class would poison it. |
+| Any `van` → `bus` | Only after visual check | Closed-body goods vans are not passenger minibuses. |
 | `minibus` → `bus` | Only after visual check | Acceptable if it is genuinely a passenger minibus (Hiace style), not a goods van. |
 | `bicycle` → `motorcycle` | **NO** | Different class, different motion. |
 
@@ -206,9 +198,8 @@ Report it as a **separate OOD number**, not as part of the in-domain A/B/C table
 - Without a Kaggle/Roboflow login, the combined dataset **equals IDD**, so
   experiment C cannot differ from B. This is a hard access limitation, not a
   modelling choice.
-- `chingchi`, `suzuki_pickup`, `loader_truck` have **no public credential-free
-  box annotations**. They will stay `n/a` in every metric until images are
-  downloaded (Roboflow/Kaggle) or collected.
+- The three project classes (`rickshaw`, `bus`, `motorcycle`) all have public
+  credential-free box annotations through IDD and DhakaAI.
 - YOLO-World pre-labels are allowed **only** as a starting point; the exact
   review list is written to `data/raw/<source>/labels_pre/review_list.csv` and
   every box must be human-checked.

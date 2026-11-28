@@ -4,9 +4,6 @@
   "n_classes": 6,
   "class_names": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle"
   ],
@@ -46,45 +43,6 @@
       "fp": 47,
       "fn": 45
     },
-    "chingchi": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "suzuki_pickup": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
-    "loader_truck": {
-      "ap50": null,
-      "ap75": null,
-      "ap50_95": null,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "n_gt": 0,
-      "n_pred": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0
-    },
     "bus": {
       "ap50": 0.76232,
       "ap75": 0.651721,
@@ -122,21 +80,6 @@
         "n_gt": 142,
         "recall": 0.6830985915492958
       },
-      "chingchi": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "suzuki_pickup": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
-      "loader_truck": {
-        "covered": 0,
-        "n_gt": 0,
-        "recall": null
-      },
       "bus": {
         "covered": 67,
         "n_gt": 89,
@@ -157,5 +100,43 @@
   ],
   "ensemble": "wbf",
   "wbf_iou": 0.55,
-  "tta": true
+  "tta": true,
+  "confusion_matrix": [
+    [
+      97,
+      0,
+      0,
+      45
+    ],
+    [
+      1,
+      66,
+      0,
+      22
+    ],
+    [
+      0,
+      0,
+      291,
+      137
+    ],
+    [
+      46,
+      31,
+      105,
+      0
+    ]
+  ],
+  "confusion_labels": [
+    "rickshaw",
+    "bus",
+    "motorcycle",
+    "background"
+  ],
+  "confusion_row_labels": [
+    "rickshaw",
+    "bus",
+    "motorcycle",
+    "background"
+  ]
 }

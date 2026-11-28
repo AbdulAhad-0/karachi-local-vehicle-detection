@@ -2,9 +2,6 @@
   "created": "2026-11-27 19:58:09",
   "classes": [
     "rickshaw",
-    "chingchi",
-    "suzuki_pickup",
-    "loader_truck",
     "bus",
     "motorcycle"
   ],
@@ -16,9 +13,6 @@
       "boxes_per_image": 4.002,
       "per_class": {
         "rickshaw": 5147,
-        "chingchi": 0,
-        "suzuki_pickup": 0,
-        "loader_truck": 0,
         "bus": 4596,
         "motorcycle": 9901
       },
@@ -31,9 +25,6 @@
       "boxes_per_image": 4.9,
       "per_class": {
         "rickshaw": 1506,
-        "chingchi": 0,
-        "suzuki_pickup": 0,
-        "loader_truck": 0,
         "bus": 1124,
         "motorcycle": 4230
       },
@@ -46,9 +37,6 @@
       "boxes_per_image": 4.741,
       "per_class": {
         "rickshaw": 142,
-        "chingchi": 0,
-        "suzuki_pickup": 0,
-        "loader_truck": 0,
         "bus": 89,
         "motorcycle": 428
       },
@@ -80,14 +68,12 @@
         "minibus": "bus",
         "minivan": null,
         "motorbike": "motorcycle",
-        "pickup": null,
         "policecar": null,
         "rickshaw": null,
         "scooter": "motorcycle",
         "suv": null,
         "taxi": null,
         "three wheelers (CNG)": "rickshaw",
-        "truck": null,
         "van": null,
         "wheelbarrow": null
       }
@@ -110,7 +96,6 @@
         "car": null,
         "rider": null,
         "person": null,
-        "truck": null,
         "autorickshaw": "rickshaw",
         "vehicle fallback": null,
         "bus": "bus"
@@ -134,7 +119,6 @@
         "car": null,
         "rider": null,
         "person": null,
-        "truck": null,
         "autorickshaw": "rickshaw",
         "vehicle fallback": null,
         "bus": "bus"
@@ -158,7 +142,6 @@
         "car": null,
         "rider": null,
         "person": null,
-        "truck": null,
         "autorickshaw": "rickshaw",
         "vehicle fallback": null,
         "bus": "bus"

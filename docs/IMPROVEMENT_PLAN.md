@@ -60,8 +60,8 @@ add only if the single models plateau below target.
 - **Pseudo-labelling on the test set** — invalid, leaks test data.
 - **Training on augmented copies of test images** — invalid.
 - **Reporting a lucky seed** — every result keeps its bootstrap CI.
-- **Filling chingchi / Suzuki pickup / loader truck with wrong classes** — those
-  classes still have zero instances and stay `n/a`.
+- **Padding the label set with mismatched source categories** — a class is only
+  trained when its annotations are visually verified.
 
 ---
 

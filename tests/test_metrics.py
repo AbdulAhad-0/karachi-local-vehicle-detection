@@ -23,7 +23,7 @@ from src.metrics import (  # noqa: E402
     match_image,
 )
 
-CLASSES = ["rickshaw", "chingchi", "bus"]
+CLASSES = ["rickshaw", "reserved_1", "bus"]
 
 
 def _det(gt, gtc, pb, pc, ps, name="img.jpg"):
@@ -72,7 +72,7 @@ def test_wrong_class_scores_zero_but_is_covered():
     dets = [_det([[10, 10, 100, 100]], [0], [[10, 10, 100, 100]], [1], [0.9])]
     r = evaluate_detections(dets, CLASSES, conf=0.25)
     assert r["per_class"]["rickshaw"]["ap50"] == 0.0
-    assert r["per_class"]["chingchi"]["ap50"] is None  # no GT for this class
+    assert r["per_class"]["reserved_1"]["ap50"] is None  # no GT for this class
     assert abs(r["coverage"]["recall"] - 1.0) < 1e-6
 
 
@@ -116,8 +116,8 @@ def test_confusion_matrix_counts():
     cm = confusion_matrix(dets, CLASSES, conf=0.25, iou=0.5)
     assert cm.shape == (4, 4)
     assert cm[0, 0] == 1     # rickshaw correct
-    assert cm[1, 3] == 1     # chingchi missed
-    assert cm[3, 1] == 1     # background -> chingchi (FP)
+    assert cm[1, 3] == 1     # second class missed
+    assert cm[3, 1] == 1     # background -> second class (FP)
 
 
 def test_confusion_shows_wrong_label():

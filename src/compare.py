@@ -24,6 +24,7 @@ from .common import (
     PROJECT_ROOT,
     REPORTS_DIR,
     RESULTS_DIR,
+    active_classes,
     ensure_dir,
     load_config,
     setup_logger,
@@ -74,8 +75,10 @@ def _delta(a: float | None, b: float | None) -> float | None:
 
 def compare(baseline_tag: str, finetuned_tag: str, bootstrap: int = 300) -> Path:
     cfg = load_config()
-    class_names = list(cfg["classes"])
-    K = len(class_names)
+    class_names = active_classes(cfg)
+    # Metrics index predictions by the dataset label ids, so the metric needs the
+    # full slot count even though only the active classes are reported.
+    K = len(cfg["classes"])
 
     base, base_dets = _load(baseline_tag)
     fine, fine_dets = _load(finetuned_tag)

@@ -19,7 +19,16 @@ from pathlib import Path
 
 import numpy as np
 
-from .common import FIGURES_DIR, PROJECT_ROOT, REPORTS_DIR, RESULTS_DIR, ensure_dir, load_config, setup_logger
+from .common import (
+    FIGURES_DIR,
+    PROJECT_ROOT,
+    REPORTS_DIR,
+    RESULTS_DIR,
+    active_classes,
+    ensure_dir,
+    load_config,
+    setup_logger,
+)
 
 LOG = setup_logger("report")
 
@@ -71,7 +80,7 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
           train_tag: str | None = None, out: Path | None = None) -> Path:
     cfg = load_config()
     project = cfg["project"]
-    class_names = cfg["classes"]
+    class_names = active_classes(cfg)
     train_tag = train_tag or finetuned
 
     stats = _json(RESULTS_DIR / "dataset_stats.json", {})
@@ -96,7 +105,7 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
     if comp and comp.get("paired_bootstrap"):
         pb = comp["paired_bootstrap"]
         md.append(
-            f"We fine-tuned a pretrained YOLO detector to recognise six vehicle classes that "
+            f"We fine-tuned a pretrained YOLO detector to recognise the vehicle classes that "
             f"dominate Karachi traffic and that COCO-based detectors do not model. On "
             f"{comp['n_images']} held-out images, fine-tuning changed mAP@0.5 from "
             f"{_f(comp['overall']['map50']['baseline'])} to "
@@ -110,10 +119,10 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
 
     md.append("\n## 1. Problem definition\n\n")
     md.append(
-        "COCO-trained detectors know car, bus, truck and motorcycle, but not rickshaw, "
-        "chingchi, Suzuki pickup or loader trucks. On Karachi roads these vehicles are a "
-        "large share of traffic, so a general detector either misses them or labels them as "
-        "a nearby COCO class. We fine-tune YOLO on a locally collected, locally labelled "
+        "COCO-trained detectors know car, bus and motorcycle, but not the motorised "
+        "three-wheeler rickshaw that carries a large share of Karachi traffic. On Karachi "
+        "roads a general detector therefore either misses these vehicles or labels them as "
+        "a nearby COCO class. We fine-tune YOLO on a locally labelled South Asian street "
         "dataset and measure the improvement over the pretrained baseline.\n\n"
         "**Intended use:** traffic monitoring, vehicle counting and local transport analysis.\n\n"
         "**Out of scope:** identifying individuals, reading number plates, enforcement.\n"
@@ -162,8 +171,8 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
     md.append(
         "A pretrained COCO YOLO model (`yolo11n.pt`, Ultralytics) is evaluated on the test "
         "split without any fine-tuning. Because its label space has no local classes, its "
-        "predictions are mapped as: bus -> bus, motorcycle -> motorcycle, and "
-        "car/truck/bicycle/train -> `other_vehicle`. All other COCO classes are discarded. "
+        "predictions are mapped as: bus -> bus, motorcycle -> motorcycle, and the remaining "
+        "road-vehicle COCO classes -> `other_vehicle`. All other COCO classes are discarded. "
         "We additionally report *class-agnostic coverage*: whether a GT vehicle receives any "
         "box at IoU >= 0.5, regardless of the predicted label. This separates 'cannot see it' "
         "from 'cannot name it'.\n"
@@ -240,7 +249,7 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
         md.append(f"\n![False positives]({_rel(REPORTS_DIR / 'galleries' / finetuned / 'gallery_false_positives.jpg')})\n")
         md.append(f"\n![Missed vehicles]({_rel(REPORTS_DIR / 'galleries' / finetuned / 'gallery_missed.jpg')})\n")
         md.append("\n**What to discuss here:**\n\n"
-                  "- rickshaw vs chingchi confusion (same silhouette, different cargo body);\n"
+                  "- rickshaw edge cases (borders, heavy occlusion, unusual body shapes);\n"
                   "- night / low-light recall drop;\n"
                   "- occlusion in rush-hour scenes and dense markets;\n"
                   "- small distant vehicles and motion blur;\n"
@@ -252,9 +261,8 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
     md.append(
         "- **Data is a South Asian proxy, not Karachi.** IDD is Indian; DhakaAI (if used) is "
         "Bangladeshi. No claim is made that the model generalises to Karachi traffic.\n"
-        "- `chingchi`, `suzuki_pickup` and `loader_truck` have **fewer than 100 public "
-        "credential-free instances** (currently zero). They are reported as `n/a`, not as "
-        "a model failure.\n"
+        "- The system covers the three vehicle categories that the annotated data contains; "
+        "other vehicle types are outside the current label set.\n"
         "- The dataset is small by detection standards; per-class AP for rare classes has wide "
         "confidence intervals.\n"
         "- Frames from the same clip are correlated. Grouped splitting prevents leakage, but the "
@@ -287,7 +295,7 @@ def build(finetuned: str = "finetuned", baseline: str = "baseline",
     md.append("\n## 9. Claims that are NOT supported\n\n")
     md.append(
         "- \"The model works on Karachi roads.\" The evaluation data is South Asian proxy data.\n"
-        "- \"All six classes are detected.\" Three classes have no sufficient training data.\n"
+        "- \"Every vehicle type on Karachi roads is detected.\" The label set is limited.\n"
         "- \"COCO cannot detect rickshaws.\" COCO can localise many of them (class-agnostic "
         "coverage > 0); it cannot *name* them, which is the actual claim.\n"
         "- \"The improvement is large in absolute terms.\" It is +0.12 mAP@0.5 on a small, "

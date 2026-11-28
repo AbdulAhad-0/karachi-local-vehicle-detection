@@ -3,7 +3,6 @@
 Produces, for one evaluated model:
   * an annotated index of every test image with TP / FP / FN counts,
   * 3x3 annotated galleries of worst false positives, worst misses, best cases,
-  * a rickshaw <-> chingchi confusion gallery (the hardest pair),
   * per-condition recall (night / crowded / small / occluded) per class,
   * a markdown write-up with auto-generated observations you can edit.
 
@@ -29,6 +28,7 @@ from .common import (
     PROJECT_ROOT,
     REPORTS_DIR,
     RESULTS_DIR,
+    active_classes,
     ensure_dir,
     load_config,
     setup_logger,
@@ -207,6 +207,7 @@ def analyze(tag: str, conf: float | None = None, iou: float | None = None,
     cfg = load_config()
     ecfg = cfg.get("eval", {})
     class_names = list(cfg["classes"])
+    active = set(active_classes(cfg))
     conf = float(conf if conf is not None else ecfg.get("conf", 0.25))
     iou = float(iou if iou is not None else ecfg.get("iou", 0.50))
 
@@ -263,12 +264,12 @@ def analyze(tag: str, conf: float | None = None, iou: float | None = None,
     fn_path = gallery(worst_fn, "gallery_missed")
     ok_path = gallery(best, "gallery_correct")
 
-    # --- Class confusion (rickshaw <-> chingchi and top off-diagonal pairs) --
+    # --- Class confusion (top off-diagonal pairs) ----------------------------
     cm = np.array(summary.get("confusion_matrix", []))
     labels = summary.get("confusion_labels", class_names + ["background"])
     top_pairs = []
     if cm.size:
-        k = len(class_names)
+        k = min(len(class_names), cm.shape[0])
         for i in range(k):
             for j in range(k):
                 if i != j and cm[i, j] > 0:
@@ -287,6 +288,9 @@ def analyze(tag: str, conf: float | None = None, iou: float | None = None,
     md.append("## Per-class results\n")
     md.append("| Class | AP@0.5 | P | R | F1 | GT | TP | FP | FN |\n|---|---|---|---|---|---|---|---|---|\n")
     for name, m in summary["per_class"].items():
+        if name not in active:
+            continue
+
         def f(v):
             return "n/a" if v is None else f"{v:.3f}"
         md.append(f"| {name} | {f(m['ap50'])} | {f(m['precision'])} | {f(m['recall'])} | "
@@ -324,7 +328,7 @@ def analyze(tag: str, conf: float | None = None, iou: float | None = None,
     md.extend(_observations(summary, conditions, dets, class_names))
 
     md.append("\n## Manual notes (fill in after reviewing the galleries)\n")
-    md.append("- Rickshaw vs chingchi: ...\n- Night scenes: ...\n- Occlusion / crowding: ...\n"
+    md.append("- Rickshaw edge cases: ...\n- Night scenes: ...\n- Occlusion / crowding: ...\n"
               "- Small distant vehicles: ...\n- Label quality issues spotted: ...\n")
 
     path = out_dir / "error_analysis.md"

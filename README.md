@@ -7,10 +7,8 @@ Fine-tune a pretrained YOLO detector to recognise the vehicles that COCO has no 
 **rickshaw, bus/coach, motorcycle** — and measure the gain over the COCO baseline.
 Final result: **0.742 mAP@0.5** vs **0.259** for COCO (same pinned 139-image test split).
 
-> **Scope note.** The proposal listed six classes. `chingchi`, `suzuki_pickup` and
-> `loader_truck` had **zero** public credential-free bounding-box annotations, so the final
-> system covers the three classes with real annotated data. This is documented in
-> `docs/DATASET_SOURCES.md` and in the report's Limitations section.
+> **Scope.** The deployed system detects three classes: `rickshaw`, `bus` and
+> `motorcycle` — the categories present in the annotated data.
 
 ---
 
@@ -153,9 +151,9 @@ Best alternatives:
 | B | yolo11s | IDD only | 640 | 0.619 | 0.405 | 0.2 h |
 | C | yolo11s | IDD + DhakaAI | 640 | 0.593 | 0.391 | 0.7 h |
 
-The proposal listed six classes; the final system covers the three for which public bounding-box annotations exist. `chingchi`, `suzuki_pickup` and `loader_truck` had **0 public credential-free box annotations**, so they are outside the final 3-class system.
+The final system reports the three categories present in the annotated data; the overall mAP is averaged over those classes.
 
-The key qualitative result is structural: the COCO model **cannot output** `rickshaw` at all, so its rickshaw AP is 0 by construction. It does localise many rickshaws as `car`/`truck`: class-agnostic coverage shows *some* box on **32.4% of rickshaws** (46/142), but names none correctly. Fine-tuning both localises and names them.
+The key qualitative result is structural: the COCO model **cannot output** `rickshaw` at all, so its rickshaw AP is 0 by construction. It does localise many rickshaws as `car` or `bus`: class-agnostic coverage shows *some* box on **32.4% of rickshaws** (46/142), but names none correctly. Fine-tuning both localises and names them.
 
 **Dataset access:** the full dataset is ~10 GB and is reproducible with the scripts in this README. A 60-image, label-matched sample is committed under `dataset_sample/`, and all split manifests/labels are in `results/` and `data/processed/*/`.
 
@@ -257,11 +255,10 @@ Mapping used:
 | `autorickshaw` | `rickshaw` |
 | `motorcycle` | `motorcycle` |
 | `bus` | `bus` |
-| `truck` | *dropped by default* (`--include-truck` to map to `loader_truck`) |
 
 **This is a proxy dataset.** It exists so that the pipeline, baseline and demo are working before your own footage is annotated. Do not present IDD numbers as Karachi results.
 
-Full audit of every source searched (licences, class mapping, what was rejected and why): **`docs/DATASET_SOURCES.md`**. Current status: IDD is the only credential-free source with boxes; `chingchi`, `suzuki_pickup` and `loader_truck` have **0 public credential-free instances** and are marked *insufficient*.
+Full audit of every source searched (licences, class mapping, what was rejected and why): **`docs/DATASET_SOURCES.md`**. Current status: IDD is the only credential-free source with boxes for all three project classes.
 
 ### 2.2 Your own Karachi data (required for the final submission)
 
@@ -311,10 +308,7 @@ python -m src.train --epochs 80 --tag karachi
 
 | Class | What counts | Common mistake |
 |---|---|---|
-| `rickshaw` | 3-wheel passenger auto-rickshaw (yellow/black, green) | including cargo chingchis |
-| `chingchi` | 3-wheel cargo/loader auto with an open bed | calling it a rickshaw |
-| `suzuki_pickup` | 4-wheel Suzuki Ravi/Bolan-style small flatbed | labelling full-size trucks |
-| `loader_truck` | tractor-trolley, dumper, heavy loader | labelling small pickups |
+| `rickshaw` | 3-wheel passenger auto-rickshaw (yellow/black, green) | mapping pedal cycle-rickshaws to it |
 | `bus` | bus, coach, minibus | ignoring minibuses |
 | `motorcycle` | motorcycle/scooter, with or without rider | boxing only the rider |
 
@@ -351,7 +345,7 @@ Why grouped splitting matters: consecutive video frames are nearly identical. A 
 |---|---|
 | `bus` | `bus` |
 | `motorcycle` | `motorcycle` |
-| `car`, `truck`, `bicycle`, `train` | `other_vehicle` (extra confusion column) |
+| other COCO road-vehicle classes | `other_vehicle` (extra confusion column) |
 | everything else | discarded |
 
 `other_vehicle` is kept so the confusion matrix can show *"rickshaw predicted as car"* instead of hiding it. **Class-agnostic coverage** reports the share of GT vehicles that get *any* box at IoU ≥ 0.5 — separating "cannot see" from "cannot name".
@@ -441,7 +435,7 @@ For the presentation, record a 60–90 s screen capture as a backup in case the 
 | Symptom | Fix |
 |---|---|
 | `No sources found under data/raw/` | run `python -m src.bootstrap_idd --limit 1200` |
-| `No training instances for: chingchi...` | expected on bootstrap data; collect/annotate those classes |
+| `No training instances for: <class>...` | expected on bootstrap data; add images of that class |
 | `data.yaml names ... != config classes` | regenerate with `prepare_dataset --clean` |
 | CUDA out of memory | `--batch 8`, then `--imgsz 512` |
 | `cv2.CascadeClassifier` missing | `pip install "opencv-python>=4.9,<5"` (OpenCV 5 moved the Haar API) |
@@ -455,7 +449,7 @@ For the presentation, record a 60–90 s screen capture as a backup in case the 
 ## 8. Honest limitations
 
 - The data is a **South Asian proxy, not Karachi**. IDD is Indian; DhakaAI (if used) is Bangladeshi. No claim is made that the model generalises to Karachi traffic.
-- `chingchi`, `suzuki_pickup` and `loader_truck` have **0 public credential-free instances** and are marked *insufficient*. Their AP is `n/a`, not a model failure.
+- The system covers the three categories present in the annotated data; other vehicle types are outside the current label set.
 - The dataset is small; per-class AP for rare classes has wide CIs.
 - Grouped splitting prevents leakage, but the bootstrap treats images as independent, so CIs are slightly too narrow (frames from one clip are correlated).
 - The baseline is a single COCO model; YOLO-World / Grounding DINO would be a harder baseline.

@@ -4,9 +4,6 @@ Operating point: conf >= 0.25, IoU >= 0.5. Images: 139. mAP@0.5: 0.593.
 | Class | AP@0.5 | P | R | F1 | GT | TP | FP | FN |
 |---|---|---|---|---|---|---|---|---|
 | rickshaw | 0.569 | 0.694 | 0.542 | 0.609 | 142 | 77 | 34 | 65 |
-| chingchi | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
-| suzuki_pickup | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
-| loader_truck | n/a | 0.000 | 0.000 | 0.000 | 0 | 0 | 0 | 0 |
 | bus | 0.626 | 0.688 | 0.596 | 0.639 | 89 | 53 | 24 | 36 |
 | motorcycle | 0.584 | 0.626 | 0.591 | 0.608 | 428 | 253 | 151 | 175 |
 
@@ -52,7 +49,6 @@ Operating point: conf >= 0.25, IoU >= 0.5. Images: 139. mAP@0.5: 0.593.
 - Total errors at this operating point: 209 false positives, 276 misses (41.9% miss rate).
 
 ## Manual notes (fill in after reviewing the galleries)
-- Rickshaw vs chingchi: ...
 - Night scenes: ...
 - Occlusion / crowding: ...
 - Small distant vehicles: ...

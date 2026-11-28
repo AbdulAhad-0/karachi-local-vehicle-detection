@@ -10,25 +10,8 @@ This guide fixes the class boundaries, the box rules and the QA protocol.
 ### `rickshaw` — passenger three-wheeler
 - Three wheels, a passenger cabin behind the driver, usually yellow/black, green, or decorated.
 - Includes: classic auto-rickshaw, CNG rickshaw, shared rickshaw.
-- **Excludes:** cargo three-wheelers with a flat/open bed (that is `chingchi`).
+- **Excludes:** pedal cycle-rickshaws (do not annotate), motorcycles with side-loads.
 - Box the whole vehicle, including the roof canopy and rear bumper.
-
-### `chingchi` — cargo three-wheeler
-- Three wheels, small cab in front, **open cargo bed** behind (often used for deliveries).
-- Often green, blue or red; frequently overloaded.
-- **Excludes:** passenger rickshaws, motorcycles with side-loads, hand carts.
-- If the cargo extends above the bed, box the vehicle only, not the cargo.
-
-### `suzuki_pickup` — small flatbed pickup
-- Four wheels, small cab, open flatbed: Suzuki Ravi, Bolan-style pickup, similar mini-pickups.
-- **Excludes:** full-size trucks, vans with a closed body, loaders.
-- Box the cab and bed together as one object.
-
-### `loader_truck` — heavy loader / tractor-trolley
-- Tractor with a trolley, dumper, tipper, large multi-axle truck used for construction/loading.
-- **Excludes:** Suzuki pickups, small delivery vans.
-- If a tractor and its trolley are attached, draw **one** box around both.
-- If they are separated, draw two boxes.
 
 ### `bus` — bus / coach / minibus
 - Any large passenger vehicle: city bus, intercity coach, Hiace-style minibus.
@@ -63,10 +46,6 @@ This guide fixes the class boundaries, the box rules and the QA protocol.
 | Situation | Decision |
 |---|---|
 | Rickshaw carrying goods on the roof | `rickshaw` (the vehicle is a passenger rickshaw) |
-| Chingchi with a passenger in the bed | `chingchi` |
-| Suzuki pickup with a canvas cover over the bed | `suzuki_pickup` |
-| Tractor without trolley | `loader_truck` |
-| Trolley without tractor, parked | `loader_truck` |
 | Minibus / Hiace | `bus` |
 | Ambulance / police van | `bus` only if bus-sized; otherwise skip |
 | Motorcycle with 3 riders | `motorcycle`, one box |
@@ -102,8 +81,7 @@ When in doubt, ask the other annotator **before** drawing, and add the case to t
 
 ### Common errors to check before export
 - [ ] Boxes drawn on riders only, not the motorcycle
-- [ ] Chingchis labelled `rickshaw`
-- [ ] Suzuki pickups labelled `loader_truck`
+- [ ] Pedal cycle-rickshaws labelled as `rickshaw`
 - [ ] Boxes around groups of vehicles instead of one each
 - [ ] Empty label files for images that clearly contain vehicles
 - [ ] Class ids shifted (check the export `data.yaml` order)
@@ -114,7 +92,7 @@ When in doubt, ask the other annotator **before** drawing, and add the case to t
 
 **Roboflow**
 - Project type: Object Detection
-- Classes exactly: `rickshaw`, `chingchi`, `suzuki_pickup`, `loader_truck`, `bus`, `motorcycle`
+- Classes exactly: `rickshaw`, `bus`, `motorcycle`
 - Export format: **YOLOv8/YOLO11** (not COCO, not VOC)
 - Do **not** apply preprocessing resize/augmentation — the pipeline handles that.
 
@@ -136,7 +114,7 @@ python -m src.prepare_dataset --clean
 ```yaml
 mapping:
   three wheeler: rickshaw
-  pickup: suzuki_pickup
+  mini bus: bus
 ```
 
 ---

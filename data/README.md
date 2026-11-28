@@ -32,7 +32,7 @@ origin: "Own footage, Shahrah-e-Faisal, Oct 2026"
 license: "Own work, course use only"
 url: ""
 citation: ""
-classes: [rickshaw, chingchi, suzuki_pickup, loader_truck, bus, motorcycle]
+classes: [rickshaw, reserved_1, reserved_2, reserved_3, bus, motorcycle]
 mapping: {}
 label_space: canonical      # or "source" if labels use the order above
 group_regex: "^(?P<group>.+?)__f\\d+$"   # frames from one clip share a group

@@ -189,8 +189,8 @@ def inspect(src: str | Path, limit: int | None = None, per_class: int = 12,
     lines += ["", "## Before mapping, confirm visually", "",
               "- Is `rickshaw` a **pedal cycle-rickshaw** or a **motorised auto-rickshaw**?",
               "  Karachi's rickshaw is motorised; cycle rickshaws must NOT be mapped to it.",
-              "- Is `truck` a lorry (not our loader) or a tractor-trolley/dumper (loader)?",
-              "- Is `pickup` a small flatbed (Suzuki Ravi style) or a full-size truck?",
+              "- Does the source have heavy-goods or flatbed categories that are *not* one of",
+              "  the three project classes? Those must be dropped, not forced into a class.",
               "- Is `bus` a full bus/minibus, or a van?",
               ""]
     (out_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

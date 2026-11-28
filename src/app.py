@@ -20,21 +20,25 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .common import MODELS_DIR, PROJECT_ROOT, classes, display_name, load_config, setup_logger
+from .common import (
+    MODELS_DIR,
+    PROJECT_ROOT,
+    active_classes,
+    classes,
+    display_name,
+    load_config,
+    setup_logger,
+)
 from .privacy import blur_faces, blur_plates
 
 LOG = setup_logger("demo")
 
 PALETTE = {
     "rickshaw": (0, 200, 255),
-    "chingchi": (60, 180, 75),
-    "suzuki_pickup": (255, 150, 0),
-    "loader_truck": (0, 120, 255),
     "bus": (200, 0, 200),
     "motorcycle": (255, 80, 80),
 }
-FALLBACK_COLORS = [(0, 200, 255), (60, 180, 75), (255, 150, 0),
-                   (0, 120, 255), (200, 0, 200), (255, 80, 80)]
+FALLBACK_COLORS = [(0, 200, 255), (200, 0, 200), (255, 80, 80)]
 
 
 def color_for(name: str, idx: int) -> tuple[int, int, int]:
@@ -67,14 +71,13 @@ def build(weights: Path, imgsz: int, default_conf: float, default_iou: float,
     from ultralytics import YOLO
 
     cfg = load_config()
-    class_names = classes(cfg)
+    class_names = active_classes(cfg)
     LOG.info("Loading weights: %s", weights)
     model = YOLO(str(weights))
     model_names = {int(k): str(v) for k, v in (model.names or {}).items()}
-    if sorted(model_names.values()) != sorted(class_names):
-        LOG.warning("Model classes (%s) do not match project classes (%s). "
-                    "The demo will use the model's own labels.",
-                    sorted(model_names.values()), sorted(class_names))
+    model_names = {k: v for k, v in model_names.items() if v in class_names}
+    if not model_names:
+        raise SystemExit("No active project class found in this checkpoint's label map.")
 
     def detect(image_path, conf, iou, do_blur_faces, do_blur_plates):
         if not image_path:
@@ -93,7 +96,7 @@ def build(weights: Path, imgsz: int, default_conf: float, default_iou: float,
             xyxy = res.boxes.xyxy.detach().cpu().numpy()
             cls = res.boxes.cls.detach().cpu().numpy().astype(int)
             sc = res.boxes.conf.detach().cpu().numpy()
-            raw = list(zip(xyxy, cls, sc))
+            raw = [t for t in zip(xyxy, cls, sc) if model_names.get(int(t[1])) in class_names]
 
         shown = draw(img, raw, model_names, class_names)
 
@@ -130,8 +133,7 @@ def build(weights: Path, imgsz: int, default_conf: float, default_iou: float,
     with gr.Blocks(title="Karachi Local Vehicle Detection") as demo:
         gr.Markdown(
             "# Karachi Local Vehicle Detection\n"
-            "Fine-tuned YOLO for **rickshaw, chingchi, Suzuki pickup, loader truck, "
-            "bus/coach and motorcycle**.\n\n"
+            "Fine-tuned YOLO for **rickshaw, bus/coach and motorcycle**.\n\n"
             "Upload a road photo or use your webcam. Detections are probabilistic - "
             "not for enforcement or surveillance."
         )

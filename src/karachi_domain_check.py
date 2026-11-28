@@ -35,8 +35,7 @@ FOLDER_TO_CLASS = {
     "Bus": "bus",
     "Bike": "motorcycle",
     "Rickshaw": "rickshaw",
-    "Truck": None,   # generic lorry: not loader_truck
-    "Car": None,     # cars are not in the project ontology
+    "Car": None,     # cars are not in the project classes
 }
 COLORS = {"rickshaw": (0, 200, 255), "bus": (200, 0, 200),
           "motorcycle": (255, 80, 80), "others": (180, 180, 180)}
@@ -188,8 +187,8 @@ def run(weights: str, root: str, imgsz: int = 416, conf: float = 0.25,
         "- No IoU / localisation is credited, and false positives are not penalised.",
         "- Crops are 224x224, heavily augmented (noise, rotation, colour), and often contain",
         "  several vehicles, so the folder label is not a complete description of the scene.",
-        "- `Truck` and `Car` have **no equivalent** in our six-class ontology, so they are",
-        "  not scored. Mapping a lorry to `loader_truck` would be wrong.",
+        "- `Car` has **no equivalent** in the project classes, so it is not scored.",
+        "  Forcing a non-equivalent source category into a project class would be wrong.",
         "",
         "## What this supports",
         "",

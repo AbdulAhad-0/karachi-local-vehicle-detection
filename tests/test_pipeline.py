@@ -21,9 +21,7 @@ def test_aliases():
     assert resolve("autorickshaw") == "rickshaw"
     assert resolve("Auto Rickshaw") == "rickshaw"
     assert resolve("tuk-tuk") == "rickshaw"
-    assert resolve("Chingchi") == "chingchi"
-    assert resolve("suzuki pickup") == "suzuki_pickup"
-    assert resolve("Truck") == "loader_truck"
+    assert resolve("three wheeler") == "rickshaw"
     assert resolve("Bus/Coach") == "bus"
     assert resolve("motorbike") == "motorcycle"
 
@@ -36,8 +34,8 @@ def test_negatives():
 
 
 def test_explicit_mapping_wins():
-    m = build_mapping(["weird_vehicle", "person"], explicit={"weird_vehicle": "loader_truck"})
-    assert m["weird_vehicle"] == "loader_truck"
+    m = build_mapping(["weird_vehicle", "person"], explicit={"weird_vehicle": "bus"})
+    assert m["weird_vehicle"] == "bus"
     assert m["person"] is None
 
 

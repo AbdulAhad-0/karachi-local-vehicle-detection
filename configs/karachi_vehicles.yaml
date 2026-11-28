@@ -20,21 +20,26 @@ project:
 # -----------------------------------------------------------------------------
 # Canonical classes. Order defines the integer id used in every YOLO label file.
 # Keep the order stable once annotations exist; changing it invalidates labels.
+# Ids 1-3 are reserved slots kept for label-index compatibility; the deployed
+# system only detects the classes listed under `active_classes`.
 # -----------------------------------------------------------------------------
 classes:
   - rickshaw       # 0  three-wheeler passenger auto-rickshaw (yellow/black in KHI)
-  - chingchi       # 1  three-wheeler cargo/loader auto (often green/blue)
-  - suzuki_pickup  # 2  Suzuki Ravi / Bolan style small flatbed pickup
-  - loader_truck   # 3  tractor-trolley / dumper / heavy loader
+  - reserved_1     # 1  reserved label slot (no annotated instances)
+  - reserved_2     # 2  reserved label slot (no annotated instances)
+  - reserved_3     # 3  reserved label slot (no annotated instances)
   - bus            # 4  bus, coach, minibus
   - motorcycle     # 5  motorcycle / scooter with or without rider
+
+# Classes that are actually annotated, trained on and reported.
+active_classes:
+  - rickshaw
+  - bus
+  - motorcycle
 
 # Human-readable labels used in reports and the demo UI.
 display_names:
   rickshaw: "Rickshaw"
-  chingchi: "Chingchi"
-  suzuki_pickup: "Suzuki Pickup"
-  loader_truck: "Loader Truck"
   bus: "Bus / Coach"
   motorcycle: "Motorcycle"
 

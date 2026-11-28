@@ -89,6 +89,18 @@ def classes(cfg: dict | None = None) -> list[str]:
     return list(cfg["classes"])
 
 
+def active_classes(cfg: dict | None = None) -> list[str]:
+    """Classes this project actually detects and reports."""
+    cfg = cfg or load_config()
+    return list(cfg.get("active_classes") or cfg["classes"])
+
+
+def active_class_ids(cfg: dict | None = None) -> list[int]:
+    cfg = cfg or load_config()
+    idx = class_index(cfg)
+    return [idx[c] for c in active_classes(cfg)]
+
+
 def class_index(cfg: dict | None = None) -> dict[str, int]:
     return {name: i for i, name in enumerate(classes(cfg))}
 
