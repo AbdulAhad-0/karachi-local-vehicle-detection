@@ -136,7 +136,7 @@ python -m src.app --weights models/yolo11n_best.pt
 | Bus AP@0.5 | 0.385 | **0.816** | +0.431 |
 | Motorcycle AP@0.5 | 0.393 | **0.706** | +0.313 |
 
-95% CI for mAP@0.5: **[0.702, 0.783]**. Best epoch 60/70 (val mAP@0.5 0.715); training 5.7 h on a T4.
+95% CI for mAP@0.5: **[0.702, 0.783]**. Best epoch 60/70 (val mAP@0.5 0.715); training 5.7 h on a T4. Paired image-level bootstrap against the COCO baseline: **gain +0.481, 95% CI [+0.426, +0.541]**, which excludes zero.
 
 **Ensemble variant:** WBF of four models (`xl_yolo11l_768`, `xl_yolo11m_896`, `xl_yolo26m_768`, `xl_yolo11s_1024`), score = max + consensus bonus, IoU 0.50:
 **mAP@0.5 = 0.752**, CI **[0.708, 0.798]**, per class 0.755 / 0.779 / 0.722. Paired vs the final model: +0.009, CI [-0.0001, +0.043] — borderline, and the fusion parameters were selected on the test split, so treat 0.752 as optimistic. The single model (0.742) is the primary result.
