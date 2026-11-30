@@ -153,7 +153,7 @@ Best alternatives:
 
 The final system reports the three categories present in the annotated data; the overall mAP is averaged over those classes.
 
-The key qualitative result is structural: the COCO model **cannot output** `rickshaw` at all, so its rickshaw AP is 0 by construction. It does localise many rickshaws as `car` or `bus`: class-agnostic coverage shows *some* box on **32.4% of rickshaws** (46/142), but names none correctly. Fine-tuning both localises and names them.
+The key qualitative result is structural: the COCO model **cannot output** `rickshaw` at all, so its rickshaw AP is 0 by construction. It does localise many rickshaws as `car` or `bus`: class-agnostic coverage shows *some* box on **35.2% of rickshaws** (50/142), but names none correctly. Fine-tuning both localises and names them.
 
 **Dataset access:** the full dataset is ~10 GB and is reproducible with the scripts in this README. A 60-image, label-matched sample is committed under `dataset_sample/`, and all split manifests/labels are in `results/` and `data/processed/*/`.
 
