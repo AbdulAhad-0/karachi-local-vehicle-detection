@@ -55,3 +55,6 @@ Thumbs.db
 
 # local submission bundle (same files live in report/)
 submission/
+
+# local demo outputs
+demo_output/

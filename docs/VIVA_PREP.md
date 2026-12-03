@@ -199,19 +199,46 @@ Coding/debugging help instructor ki permission se; AI ne koi image annotate nahi
 
 ---
 
-## 7. Demo script (2 minute)
+## 7. Demo — 3 tarike (pehla best, baqi backup)
+
+### Option A — Gradio app (live, recommended)
 
 ```bash
-python -m src.app --weights models/xl_yolo11l_768_best.pt
+python -m src.app --weights models/xl_yolo11l_768_best.pt --imgsz 768
 ```
 
-1. `dataset_sample/images/` se ek rickshaw wali image upload karo.
-2. Confidence slider 0.25 par — boxes + labels dikhao.
-3. Slider barha kar 0.6 karo — kam confident boxes gayab; precision/recall trade-off samjhao.
-4. Face blur default ON — ethics point.
-5. Ek crowded image dikhao — missed motorcycles point karo (honesty).
+- Browser: **http://127.0.0.1:7860**
+- App boot hone mein ~20–30 second leta hai (weights load).
+- `--share` mat lagao jab tak internet/Colab na ho; local viva ke liye zaroorat nahi.
+- Default weights `models/best.pt` hai jo exist nahi karta — is liye `--weights` lazmi pass karo. Default imgsz 640 hai — 768 pass karo (model isi par train hai).
 
-**Fallback:** network fail ho to pehle se recorded 30-second screen recording + `reports/galleries/xl_yolo11l_768/gallery_correct.jpg` dikhao.
+**Show karne ka order (2 minute):**
+
+1. Held-out test image upload karo (ya `dataset_sample/images/` se koi).
+2. Conf 0.25 par — labels + confidence dikhao.
+3. Slider 0.6 par le jao — kam confident boxes gayab; "precision/recall trade-off" bolo.
+4. Face blur default ON hai — ethics ka point bolo.
+5. Ek crowded image dikhao — missed motorcycles khud point out karo.
+6. "Rickshaw 0.9 confidence, baseline isay car/bus kehta tha" — headline repeat karo.
+
+### Option B — no-browser CLI (sab se reliable)
+
+```bash
+python scripts/demo_predict.py --conf 0.30
+```
+
+- Ye held-out **test** images par chalta hai aur annotated copies `demo_output/` me likhta hai.
+- Apni image: `python scripts/demo_predict.py "C:\path\photo.jpg"`
+- Apna folder: `python scripts/demo_predict.py --source <folder>` (ya seedha paths do).
+- Har image ke saath printed summary: `Rickshaw 3, Motorcycle 2` etc. — console par hi dikha sakte ho.
+
+### Option C — laptop/GPU fail ho jaye
+
+- Committed annotated examples: **`reports/demo/`** (3 test images, boxes + labels already drawn).
+- Galleries: `reports/galleries/xl_yolo11l_768/gallery_correct.jpg` (9-image montage).
+- Pehle se 30-second screen recording bana lo (phone me bhi).
+
+**Pre-viva checklist:** app ek dafa chala kar band karo (model cache warm), browser tab khol lo, test image desktop par rakh lo, aur `demo_output/` ke images bhi khol lo — internet/GPU ki zaroorat nahi.
 
 ---
 
@@ -238,6 +265,8 @@ python -m src.app --weights models/xl_yolo11l_768_best.pt
 | Confusion / PR / bars | `reports/figures/` |
 | Dataset card | `reports/DATASET_CARD.md` |
 | Report | `report/Karachi_Local_Vehicle_Detection_Final_Report.pdf` |
+| Offline demo images | `reports/demo/` |
+| CLI demo script | `scripts/demo_predict.py` |
 | Repo | https://github.com/AbdulAhad-0/karachi-local-vehicle-detection |
 
 ---
